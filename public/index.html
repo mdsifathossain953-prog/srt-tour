@@ -120,6 +120,7 @@ header h2{font-size:23px}
 .starts{border-radius:0 0 10px 10px}
 .join{border-radius:8px;padding:12px 28px}
 
+#joinpage{padding-bottom:190px}
 .joinnow{position:fixed;left:14px;right:14px;bottom:95px;background:#6d4bb5;color:#fff;border:0;padding:19px;border-radius:35px;font-size:20px;font-weight:bold;z-index:60}
 .sd{display:flex;gap:12px;justify-content:center;margin:18px 0}
 .sd button{border:0;background:#c7d2fe;padding:13px 34px;border-radius:10px;font-size:19px}
@@ -690,8 +691,8 @@ function joinMatch(title,time){
 }
 function renderJoin(){
  let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
- joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title}</h2>
- <p style="color:#555">2026-12-29</p>
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | ')[0]}</h2>
+ <p style="color:#555">${curMatch.title.split(' | ')[1]||''}</p>
  <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
  <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
  <div class="sd"><button class="${joinType=='Solo'?'active':''}" onclick="setJoinType('Solo')">Solo</button>
@@ -710,7 +711,7 @@ function joinNow(){
  if(joinType=='Duo'&&!p2.value){p2.classList.add('req');ok=false}
  if(!ok)return toast('❗ This field is required');
  let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
- joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title}</h2>
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | ')[0]}</h2>
  <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
  <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
  <p style="font-size:19px">Player 1: ${p1.value}${joinType=='Duo'?'<br>Player 2: '+p2.value:''}</p>
