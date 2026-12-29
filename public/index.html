@@ -1466,4 +1466,30 @@ setInterval(function(){
   }
 },500);
 </script>
+
+<div id="popBg" style="position:fixed;inset:0;background:#0009;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px">
+ <div id="popBox" style="background:#fff;border-radius:24px;padding:28px 22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 50px #0006;transform:scale(.8);opacity:0;transition:.25s">
+  <div id="popIcon" style="font-size:56px;line-height:1">🎮</div>
+  <h3 id="popTitle" style="margin:12px 0 6px;font-size:21px;color:#6d4bb5">SRT TOUR</h3>
+  <p id="popMsg" style="margin:0;color:#444;font-size:16px;line-height:1.5;white-space:pre-line"></p>
+  <button onclick="closePop()" style="margin-top:20px;width:100%;padding:15px;border:0;border-radius:30px;background:linear-gradient(90deg,#6d4bb5,#a855f7);color:#fff;font-size:17px;font-weight:bold">ঠিক আছে 👍</button>
+ </div>
+</div>
+<script>
+function closePop(){popBg.style.display='none'}
+popBg.onclick=e=>{if(e.target==popBg)closePop()};
+window.alert=function(msg){
+ msg=String(msg);
+ let icon='🎮',title='SRT TOUR';
+ if(/শীঘ্রই/.test(msg)){icon='🚧';title='শীঘ্রই আসছে!'}
+ else if(/হয়ে গেছে|সেভ|কপি|জমা|যোগ দেওয়া/.test(msg)){icon='🎉';title='সফল হয়েছে!'}
+ else if(/ভুল|মিলে নাই|হচ্ছে না|ব্যালেন্স ০/.test(msg)){icon='😕';title='একটু সমস্যা'}
+ else if(/দাও|বেছে নাও|টিক দাও|সর্বনিম্ন/.test(msg)){icon='⚠️';title='খেয়াল করো'}
+ else if(/Notification/.test(msg)){icon='🔔';title='Notification'}
+ else if(/Support|যোগাযোগ/.test(msg)){icon='💬';title='Support'}
+ popIcon.innerText=icon;popTitle.innerText=title;popMsg.innerText=msg;
+ popBg.style.display='flex';
+ requestAnimationFrame(()=>{popBox.style.transform='scale(1)';popBox.style.opacity='1'});
+};
+</script>
 </body></html>
