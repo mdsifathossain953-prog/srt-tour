@@ -557,7 +557,7 @@ function makeMatches(i){
 async function openCat(i){
  listTitle.innerText=cats[i].n;
  let list=makeMatches(i);
- try{let j=await (await fetch('/api/joined')).json();list.forEach(m=>m.joined=j.counts[m.title+' | '+m.time]||0)}catch(e){}
+ await loadMyJoins(); try{let j=await (await fetch('/api/joined')).json();list.forEach(m=>m.joined=j.counts[m.title+' | '+m.time]||0)}catch(e){}
  if(!list.length){matches.innerHTML='<p style="text-align:center;margin-top:40vh;color:#666">No matches available.</p>';page('list',0);return}
  matches.innerHTML=list.map((m,k)=>`
  <div class="mcard"><div class="mid">#${m.id}</div>
@@ -568,7 +568,7 @@ async function openCat(i){
  <div><small>VERSION</small><b>MOBILE</b></div></div>
  <div class="prog"><i style="width:${m.joined/m.slots*100}%"></i></div>
  <div class="row" style="margin-top:10px"><span>Only ${m.slots-m.joined} spots are left<br><b>${m.joined}/${m.slots}</b></span>
- <button class="join" style="background:#fff;color:#1d4ed8;border:1px solid #1d4ed8" onclick="joinMatch('${m.title}','${m.time}')">Join</button></div>
+ <button class="join" style="background:#fff;color:#1d4ed8;border:1px solid #1d4ed8" onclick="joinMatch('${m.title}','${m.time}')">${(window.myJoined||[]).includes(m.title+' | '+m.time)?'Joined ✅':'Join'}</button></div>
  <div class="det"><button onclick="toggleBox('room${k}')">🔑 Room Details ⌄</button>
  <button onclick="toggleBox('prize${k}')">🏆 Total Prize Details ⌄</button></div>
  <div class="detailbox" id="room${k}">Room ID ও Password ম্যাচ শুরুর ৪/৫ মিনিট আগে এখানে দেওয়া হবে।</div>
@@ -1082,7 +1082,7 @@ function renderJoins(){
     let mid=card.querySelector('.mid');
     if(!mid)return;
     let id=mid.innerText.replace('#','').trim();
-    let names=joins[id]||[]; try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){}
+    let names=joins[id]||[]; try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){} try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){}
     // Prothombar asol count ta mone rakha
     let countEl=card.querySelector('.row b');
     if(countEl&&!card.dataset.base){
@@ -1103,7 +1103,7 @@ function renderJoins(){
       if(!box){box=document.createElement('div');box.className='joinedNames';
         let starts=card.querySelector('.starts');
         card.insertBefore(box,starts);}
-      box.innerHTML='<b>✅ Join koreche ('+names.length+' jon):</b><br>'
+      box.innerHTML='<b>✅ যোগ দিয়েছে ('+names.length+' জন):</b><br>'
         +names.map(n=>'<span>'+n+'</span>').join('');
     }
   });
@@ -1238,7 +1238,7 @@ async function openDetails(card){
   let map=(t.match(/MAP\s*(\w+)/)||[])[1]||'Bermuda';
   let joins={};
   try{joins=JSON.parse(localStorage.getItem('srt_joins'))||{}}catch(e){}
-  let names=joins[id]||[];
+  let names=joins[id]||[]; try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){}
   det.innerHTML=`
   <div style="font-size:22px;font-weight:bold;cursor:pointer"
     onclick="document.getElementById('detailsPage').style.display='none'">‹ &nbsp; Details Page</div>
@@ -1268,7 +1268,7 @@ async function openDetails(card){
   <hr style="border-top:2px dashed #999;margin:22px 0">
   <h3 style="text-align:center">Registered Participants</h3>
   ${names.length?names.map((n,i)=>'<div class="participant">'+(i+1)+' &nbsp;'+n+'</div>').join('')
-    :'<p style="text-align:center;color:#666">Ekhono keu join kore nai</p>'}
+    :'<p style="text-align:center;color:#666">এখনো কেউ যোগ দেয়নি</p>'}
   `;
   det.style.display='block';
   det.scrollTop=0;
@@ -1359,7 +1359,7 @@ function syncAll(){
     let mid=card.querySelector('.mid');
     if(!mid)return;
     let id=mid.innerText.replace('#','').trim();
-    let names=joins[id]||[];
+    let names=joins[id]||[]; try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){}
     let countEl=card.querySelector('.row b');
     if(countEl&&!card.dataset.base){
       let m=countEl.innerText.match(/(\d+)\/(\d+)/);
@@ -1375,7 +1375,7 @@ function syncAll(){
       if(names.length){
         if(!box){box=document.createElement('div');box.className='joinedNames';
           card.insertBefore(box,card.querySelector('.starts'));}
-        let html='<b>✅ Join koreche ('+names.length+' jon):</b><br>'
+        let html='<b>✅ যোগ দিয়েছে ('+names.length+' জন):</b><br>'
           +names.map((n,i)=>'<span>Slot '+(base+i+1)+': '+n+'</span>').join('');
         if(box.innerHTML!=html)box.innerHTML=html;
       }
@@ -1482,5 +1482,16 @@ window.alert=function(msg){
  popBg.style.display='flex';
  requestAnimationFrame(()=>{popBox.style.transform='scale(1)';popBox.style.opacity='1'});
 };
+</script>
+<script>
+window.myJoined=[];
+async function loadMyJoins(){
+  let token=localStorage.getItem('srt_token'); if(!token)return;
+  try{let d=await (await fetch('/api/me',{headers:{'Authorization':'Bearer '+token}})).json();
+  window.myJoined=d.joins||[]; mine=[...window.myJoined];
+  if(mine.length)myList.innerHTML=mine.map(x=>'<p>✅ '+x+'<br><small>Room ID ও Password ম্যাচের আগে আসবে</small></p>').join('');
+  }catch(e){}
+}
+loadMyJoins();
 </script>
 </body></html>

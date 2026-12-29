@@ -102,7 +102,8 @@ app.post('/api/login', async (req, res) => {
 
 app.get('/api/me', auth, async (req, res) => {
   const r = await pool.query('SELECT id, name, phone, balance, email FROM users WHERE id=$1', [req.user.id]);
-  res.json({ ok: true, user: r.rows[0] });
+  const j = await pool.query('SELECT m.title FROM joins j JOIN matches m ON m.id=j.match_id WHERE j.user_id=$1', [req.user.id]);
+  res.json({ ok: true, user: r.rows[0], joins: j.rows.map(x=>x.title) });
 });
 
 
