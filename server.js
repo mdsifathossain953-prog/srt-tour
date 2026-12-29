@@ -146,6 +146,5 @@ app.post('/api/join', auth, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-initDB()
-  .then(() => app.listen(PORT, () => console.log('SRT TOUR running on port ' + PORT)))
-  .catch(e => console.error('Database error:', e.message));
+app.listen(PORT, () => console.log('SRT TOUR running on port ' + PORT));
+initDB().then(()=>console.log('Database ready')).catch(e=>console.error('Database error:',e.message));
