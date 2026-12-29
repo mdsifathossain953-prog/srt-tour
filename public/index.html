@@ -691,8 +691,8 @@ function joinMatch(title,time){
 }
 function renderJoin(){
  let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
- joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | ')[0]}</h2>
- <p style="color:#555">${curMatch.title.split(' | ')[1]||''}</p>
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | 202')[0]}</h2>
+ <p style="color:#555">${curMatch.title.split(' | ')[2]||''}</p>
  <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
  <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
  <div class="sd"><button class="${joinType=='Solo'?'active':''}" onclick="setJoinType('Solo')">Solo</button>
@@ -711,7 +711,7 @@ function joinNow(){
  if(joinType=='Duo'&&!p2.value){p2.classList.add('req');ok=false}
  if(!ok)return toast('❗ This field is required');
  let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
- joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | ')[0]}</h2>
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title.split(' | 202')[0]}</h2>
  <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
  <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
  <p style="font-size:19px">Player 1: ${p1.value}${joinType=='Duo'?'<br>Player 2: '+p2.value:''}</p>
@@ -734,6 +734,7 @@ async function confirmPay(fee){
   confirming.style.display='none';
   if(!d.ok)return toast('❌ '+d.error);
   toast('✅ Join hoye geche! Slot: '+d.slot+'<br>Balance: ৳'+d.balance);
+  mine.push(curMatch.title);myList.innerHTML=mine.map(x=>'<p>✅ '+x+'</p>').join('');
   setTimeout(()=>page('play',0),1500);
  }catch(e){confirming.style.display='none';toast('❌ Server e somossa, abar try koro')}
 }
@@ -954,16 +955,6 @@ document.querySelectorAll('.menu div,button,div').forEach(e=>{
     e.onclick=showHistory;
 });
 
-// Match join korle songkha bara
-let oldConfirmPay=confirmPay;
-confirmPay=function(fee){
-  let st=getData('srt_stats',{joined:0,won:0,balance:0});
-  if(st.balance<fee)return oldConfirmPay(fee);
-  st.balance-=fee;st.joined++;setData('srt_stats',st);
-  updateProfileStats();
-  alert('যোগ দেওয়া হয়ে গেছে!');
-  page('mine',1);
-};
 
 // Profile e join, balance, jita taka
 function updateProfileStats(){
