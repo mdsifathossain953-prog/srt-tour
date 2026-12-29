@@ -722,7 +722,7 @@ function joinNow(){
 }
 async function confirmPay(fee){
  let token=localStorage.getItem('srt_token');
- if(!token)return toast('Age login koro');
+ if(!token)return toast('আগে লগইন করো');
  let txt=joinCard.innerText;
  let p1n=(txt.match(/Player 1: (.+)/)||[])[1]||'';
  let p2n=(txt.match(/Player 2: (.+)/)||[])[1]||'';
@@ -733,10 +733,10 @@ async function confirmPay(fee){
   let d=await r.json();
   confirming.style.display='none';
   if(!d.ok)return toast('❌ '+d.error);
-  toast('✅ Join hoye geche! Slot: '+d.slot+'<br>Balance: ৳'+d.balance);
+  toast('✅ যোগ দেওয়া হয়ে গেছে! Slot: '+d.slot+'<br>Balance: ৳'+d.balance);
   mine.push(curMatch.title);myList.innerHTML=mine.map(x=>'<p>✅ '+x+'</p>').join('');
   setTimeout(()=>page('play',0),1500);
- }catch(e){confirming.style.display='none';toast('❌ Server e somossa, abar try koro')}
+ }catch(e){confirming.style.display='none';toast('❌ সার্ভারে সমস্যা, আবার চেষ্টা করো')}
 }
 
 // Result detail

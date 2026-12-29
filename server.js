@@ -140,7 +140,7 @@ app.post('/api/join', auth, async (req, res) => {
     res.json({ ok:true, slot, balance:nb.rows[0].balance });
   } catch(e) {
     await client.query('ROLLBACK');
-    if (e.code==='23505') return res.status(400).json({ ok:false, error:'Tumi ei match e agei join korecho' });
+    if (e.code==='23505') return res.status(400).json({ ok:false, error:'তুমি এই ম্যাচে আগেই যোগ দিয়েছো' });
     res.status(500).json({ ok:false, error:e.message });
   } finally { client.release(); }
 });
