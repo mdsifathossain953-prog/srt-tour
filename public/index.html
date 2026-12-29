@@ -1,19 +1,1468 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SRT TOUR</title>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SRT TOUR</title>
 <style>
-body{margin:0;background:#0b0f1a;color:#fff;font-family:sans-serif;text-align:center}
-h1{color:#ffb300;font-size:42px;margin-top:60px}
-.card{background:#151c2e;margin:15px;padding:20px;border-radius:15px;text-align:left}
-</style>
-</head>
-<body>
-<h1>SRT TOUR</h1>
-<p>প্রতিদিন Solo, Duo, Squad আর CS ম্যাচ খেলো</p>
-<div class="card"><b>🔥 Solo Match</b><br>Entry: 20৳ | Per Kill: 15৳</div>
-<div class="card"><b>⚔️ CS 4v4</b><br>Entry: 40৳ | Prize: 300৳</div>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#fdf7ff;color:#111;font-family:Arial;padding-bottom:82px}
+.top{display:flex;align-items:center;gap:14px;padding:14px;background:#fff;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;flex:1}.icon{font-size:25px}
+.money{border:2px solid #ef4444;color:#dc2626;border-radius:30px;padding:7px 16px;font-weight:900}
+.live{margin:8px 14px;background:#ef2b2b;color:#fff;text-align:center;padding:17px;border-radius:12px;font-weight:900;font-size:19px}
+h2.title{text-align:center;color:#555;letter-spacing:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 16px}
+.cat{border:5px solid #526b7a;border-radius:16px;overflow:hidden;background:#f3f4f6;cursor:pointer}
+.pic{height:105px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:27px;font-weight:900;text-shadow:2px 2px 4px #000;padding:8px}
+.cat div:last-child{padding:12px}.cat b{font-size:20px}.cat p{margin:8px 0 0;color:#888;font-weight:bold}
+.page{display:none}.page.show{display:block}
+.card{background:#fff;margin:14px;padding:16px;border-radius:16px;box-shadow:0 2px 10px #0002}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin:14px 0}
+.grid3 b{color:#dc2626}.grid3 small{display:block;color:#888}
+.join{background:#ef2b2b;color:#fff;border:0;padding:11px 28px;border-radius:10px;font-weight:900}
+.row{display:flex;justify-content:space-between;align-items:center}
+.back{font-size:30px;padding:10px 16px;cursor:pointer}
+.phead{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;text-align:center;padding:28px 10px 22px}
+.avatar{width:105px;height:105px;border-radius:50%;background:#fbbf24;border:6px solid #fff;margin:auto;font-size:58px;line-height:95px}
+.stats{display:flex;justify-content:space-around;margin-top:18px}.stats b{font-size:22px}.stats small{display:block}
+.menu{background:#fff}.menu div{padding:17px 20px;border-bottom:1px solid #eee;font-size:19px;cursor:pointer}
+.menu span{color:#38bdf8;font-size:25px;margin-right:18px}
+.new{background:#fef3c7;color:#92400e;font-size:12px;padding:4px 8px;float:right;font-weight:bold}
+.logout{margin:18px;background:#38bdf8;color:#fff;border:0;width:calc(100% - 36px);padding:16px;border-radius:35px;font-size:19px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:9;padding:7px 0}
+.nav a{flex:1;text-align:center;color:#111;text-decoration:none;font-size:13px}.nav b{display:block;font-size:24px;padding:3px;border-radius:25px}
+.nav a.active b{background:#e9d5ff}
+input{width:100%;padding:16px;margin:8px 0;border-radius:14px;border:1px solid #ccc;font-size:17px;background:#fff;color:#111}
+#login{position:fixed;inset:0;background:#1c1c1c;z-index:99;color:#fff;overflow:auto}
+.head2{padding:70px 28px 90px}.head2 h1{margin:0;font-size:38px}.head2 p{font-size:20px}
+.sheet{background:#fff;color:#111;border-radius:38px 38px 0 0;padding:28px 24px 45px;min-height:62vh}
+.sheet h2{text-align:center;color:#777}
+.black{width:100%;padding:17px;border:0;border-radius:40px;background:#1c1c1c;color:#fff;font-size:19px;font-weight:bold;margin-top:28px}
+.forgot{text-align:center;color:#f97316;font-weight:bold;margin-top:16px}
+.bottom{text-align:center;margin-top:80px}.agree{display:flex;gap:10px;margin-top:16px}.agree input{width:auto}
+
+.dark{background:#111;min-height:100vh;margin:-14px 0;padding:14px}
+.bar2{background:#1c1c1c;color:#fff;padding:18px;font-size:23px;font-weight:bold;margin:-14px -14px 14px}
+.bar2 span{font-size:34px;margin-right:18px;cursor:pointer}
+.wcard{background:#fff;border-radius:18px;padding:22px;margin:14px 0}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.pay div{border:1px solid #ddd;border-radius:14px;padding:16px 4px;cursor:pointer}
+.pay div.sel{border:3px solid #10b981}
+.pay b{display:block;font-size:28px}
+.green{width:100%;padding:17px;border:0;border-radius:12px;background:#10b981;color:#fff;font-size:19px;font-weight:bold}
+.warn{background:#fef3c7;color:#92400e;padding:14px;border-radius:8px;margin:14px 0}
+.wallettop{background:linear-gradient(135deg,#4c1d95,#1d4ed8);color:#fff;border-radius:22px;padding:26px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+.purple{background:#6d28d9;color:#fff;border:0;padding:20px;border-radius:22px;font-size:19px;font-weight:bold}
+.htabs{display:flex;gap:12px;overflow:auto;padding:6px 14px}
+.htabs button{border:0;background:#c7d2fe;padding:14px 22px;border-radius:12px;font-size:18px;white-space:nowrap}
+.htabs button.active{background:#facc15}
+.promoTop{background:#111827;color:#fff;border-radius:22px;padding:22px;margin:14px}
+.tag{background:#78350f;color:#fbbf24;padding:8px;border-radius:6px;font-weight:bold}
+.tag2{background:#374151;padding:8px;border-radius:6px;float:right}
+.pink{width:100%;padding:17px;border:0;border-radius:16px;background:#e11d63;color:#fff;font-size:20px;font-weight:bold}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.views div{border:1px solid #ddd;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.views b{background:#dcfce7;color:#15803d;padding:10px;border-radius:8px}
+
+.field{margin:16px 0}.field label{color:#666;font-size:14px}
+.field input{border:0;border-bottom:2px solid #ddd;border-radius:0;padding:10px 2px;font-size:19px}
+.bigavatar{width:120px;height:120px;border-radius:50%;background:#fbbf24;margin:25px auto 5px;font-size:65px;line-height:112px;text-align:center;overflow:hidden;cursor:pointer}
+.bigavatar img,.avatar img{width:100%;height:100%;object-fit:cover}
+
+.field input[readonly]{background:#e5e7eb;color:#6b7280;border-bottom:2px solid #d1d5db;padding-left:10px;border-radius:8px 8px 0 0}
+
+#splash{position:fixed;inset:0;background:#0b0b1a;z-index:200;color:#fff;text-align:center;padding-top:32vh}
+#splash h1{color:#ffb300;font-size:44px}#splash h1 span{color:#fff}
+.loadbar{width:65%;height:6px;background:#333;margin:25px auto;border-radius:10px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:#22c55e;transition:width 2s}
+.banner2{margin:10px 14px;background:linear-gradient(135deg,#052e16,#14532d);color:#fff;border-radius:16px;padding:24px 18px}
+.banner2 h3{color:#4ade80;margin:0 0 8px}
+.marquee{overflow:hidden;white-space:nowrap;color:#f97316;font-weight:bold;margin:6px 0}
+.marquee span{display:inline-block;animation:mq 14s linear infinite}
+@keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.idbuy{margin:10px 14px;background:#fff;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002}
+.idbuy button{margin-left:auto;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;border:0;padding:14px 22px;border-radius:30px;font-weight:900}
+.mcard{background:#fff;margin:14px;border-radius:14px;padding:14px;box-shadow:0 2px 10px #0002;position:relative}
+.mid{position:absolute;top:0;right:0;background:#f59e0b;color:#fff;padding:5px 10px;border-radius:0 14px 0 12px;font-weight:bold}
+.mcard h3{margin:4px 70px 4px 0}.mdate{color:#dc2626}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin:14px 0}
+.mgrid small{color:#888;font-weight:bold}.mgrid b{display:block;margin-top:5px;font-size:18px}
+.prog{height:10px;background:#e5e7eb;border-radius:10px;overflow:hidden}.prog i{display:block;height:100%;background:#22c55e}
+.det{display:flex;gap:10px;margin-top:12px}.det button{flex:1;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;padding:11px;border-radius:8px;font-weight:bold}
+.starts{background:#16a34a;color:#fff;text-align:center;padding:13px;border-radius:0 0 12px 12px;margin:12px -14px -14px;font-weight:900}
+.detailbox{display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px}
+.tabs2{display:flex;gap:10px;overflow:auto;padding:10px 14px}
+.tabs2 button{border:0;background:#c7d2fe;padding:13px 20px;border-radius:12px;font-weight:bold;white-space:nowrap}
+.tabs2 button.active{background:#facc15}
+#supportBtn{position:fixed;right:16px;bottom:95px;background:#e9d5ff;width:62px;height:62px;border-radius:18px;font-size:34px;text-align:center;line-height:62px;z-index:50;box-shadow:0 4px 14px #0003;cursor:pointer}
+.lbtop{background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border-radius:20px;padding:22px;margin:14px}
+.lbrow{background:#fff;margin:10px 14px;padding:14px;border-radius:16px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px #0001}
+.lbrow .amt{margin-left:auto;background:#fff7ed;color:#ea580c;padding:9px 14px;border-radius:20px;font-weight:900}
+.prize5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;text-align:center}
+.prize5 div{background:#fff7ed;border-radius:12px;padding:12px 2px;color:#ea580c;font-weight:900}
+.livecard{background:#fff;margin:14px;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0002}
+.livebadge{background:#ef4444;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.livegrid{display:grid;grid-template-columns:1fr 1fr 1fr;background:#fffbeb;border-radius:12px;padding:14px;text-align:center;margin-top:12px}
+.livegrid b{color:#ea580c;font-size:21px;display:block}
+
+body{background:#f6f3ff}
+header{position:sticky;top:0;z-index:40;background:#fff;padding:12px 14px}
+header h2{font-size:23px}
+.walletpill{border:2px solid #ef4444;color:#dc2626;border-radius:30px;padding:7px 16px;font-weight:900}
+.banner2{background:linear-gradient(120deg,#021207,#14532d 60%,#052e16);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.banner2:before{content:'🎮';font-size:74px;float:left}
+.live{background:#ef2b2b;border-radius:14px;margin:8px 14px;padding:19px;font-size:21px}
+.cat{border:4px solid #52616d;border-radius:16px;overflow:hidden;background:#eef2f5}
+.cat .cover{height:118px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900;text-shadow:2px 2px 4px #000;text-align:center}
+.cat h3{margin:12px 12px 4px;font-size:21px}.cat p{margin:0 12px 14px;color:#7c8a94}
+.nav{height:78px;padding-top:8px;box-shadow:0 -3px 15px #0002}
+.nav div:nth-child(3){background:#111827;color:#facc15;width:72px;height:72px;border-radius:50%;margin-top:-38px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid #fff;box-shadow:0 4px 14px #0004;font-weight:900}
+.mthumb{width:92px;height:58px;border-radius:8px;float:left;margin-right:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;text-align:center;font-size:13px}
+.mcard{border-radius:10px}
+.starts{border-radius:0 0 10px 10px}
+.join{border-radius:8px;padding:12px 28px}
+
+.joinnow{position:fixed;left:14px;right:14px;bottom:95px;background:#6d4bb5;color:#fff;border:0;padding:19px;border-radius:35px;font-size:20px;font-weight:bold;z-index:60}
+.sd{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.sd button{border:0;background:#c7d2fe;padding:13px 34px;border-radius:10px;font-size:19px}
+.sd button.active{background:#facc15;font-weight:bold}
+.warn2{color:#f97316;font-weight:bold;text-align:center;font-size:19px;line-height:1.5}
+.req{border:2px solid #ef4444!important}
+.purplebtn{background:#6d4bb5;color:#fff;border:0;padding:16px 24px;border-radius:35px;font-size:18px;font-weight:bold;flex:1}
+.rtable{margin:14px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0002;background:#fff}
+.rtable h3{background:#f59e0b;margin:0;text-align:center;padding:13px}
+.rtable table{width:100%;border-collapse:collapse}
+.rtable th{background:#1d7ed6;color:#fff;padding:12px;text-align:left}
+.rtable td{padding:13px;border-bottom:1px solid #eee}
+#toast{position:fixed;left:20px;right:20px;bottom:105px;background:#374151;color:#fff;padding:16px;border-radius:12px;z-index:90;display:none;font-size:17px}
+#confirming{position:fixed;inset:0;background:#0008;z-index:95;display:none;align-items:center;justify-content:center}
+#confirming div{background:#fff;padding:28px;border-radius:14px;font-size:19px}
+
+.steps{display:flex;align-items:center;gap:8px;margin:16px 14px}
+.steps span{background:#eef2f7;padding:11px 18px;border-radius:25px;font-weight:bold;color:#64748b}
+.steps span.on{background:#f04e00;color:#fff}
+.steps i{flex:1;height:2px;background:#f4a261}
+.amcard{background:#fff;margin:14px;border-radius:18px;padding:20px;box-shadow:0 2px 12px #0001;text-align:center}
+.amcard input{width:100%;background:#f4f6f9;border:0;border-radius:10px;padding:22px;font-size:40px;font-weight:900;text-align:center;box-sizing:border-box}
+.quick{display:flex;gap:10px;margin:16px 0}
+.quick button{flex:1;background:#fff7ed;border:1px solid #fed7aa;color:#ea580c;padding:14px 0;border-radius:10px;font-weight:bold;font-size:17px}
+.cont{width:100%;background:#f04e00;color:#fff;border:0;padding:18px;border-radius:12px;font-size:19px;font-weight:bold}
+.cont:disabled{background:#f6a17c}
+.summary{background:#fff;margin:14px;border:1px solid #fed7aa;border-radius:16px;padding:18px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px}
+.paymethod{background:#fff;border:2px solid #d1fae5;border-radius:16px;padding:26px 10px;text-align:center;cursor:pointer;position:relative}
+.paymethod .logo{width:64px;height:64px;margin:auto;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+.paymethod h3{margin:12px 0 8px;font-size:21px}
+.paymethod small{background:#f1f5f9;padding:7px 14px;border-radius:20px;color:#64748b;font-weight:bold}
+.rec{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#f04e00;color:#fff;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.numbox{display:flex;align-items:center;background:#f4f6f9;border-radius:12px;padding:14px;margin:10px 0}
+.numbox b{font-size:26px;letter-spacing:1px}
+.numbox button{margin-left:auto;background:#f04e00;color:#fff;border:0;padding:13px 30px;border-radius:25px;font-size:17px;font-weight:bold}
+.how p{display:flex;gap:12px;align-items:flex-start;text-align:left;line-height:1.5}
+.how i{background:#f04e00;color:#fff;min-width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-style:normal;font-weight:bold}
+
+.nav>*:nth-child(3){display:none!important}
+
+.cat .cover{padding:0;overflow:hidden}
+.cat .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mthumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+
+.joinedNames{margin-top:12px;border-top:1px dashed #ccc;padding-top:10px}
+.joinedNames b{color:#16a34a}
+.joinedNames span{display:inline-block;background:#f0fdf4;border:1px solid #bbf7d0;
+padding:6px 12px;border-radius:20px;margin:4px 4px 0 0;font-size:14px}
+#statBar{display:none!important}
+
+#detailsPage{position:fixed;inset:0;background:#fdf2f8;z-index:999;overflow-y:auto;
+padding:16px 16px 90px;display:none}
+#detailsPage h2{margin:10px 0}
+.chip{display:inline-block;background:#fff;border-radius:8px;padding:10px 14px;
+margin:4px;box-shadow:0 1px 4px #0002;font-size:15px}
+.roomNote{background:#f59e0b;color:#fff;font-weight:bold;text-align:center;
+padding:14px;border:2px dashed #fff;outline:2px dashed #f59e0b;margin:16px 0}
+.rules{background:#fff;border-radius:10px;padding:14px;line-height:1.7;font-size:15px}
+.participant{padding:12px 4px;border-bottom:1px solid #ccc;font-weight:bold;font-size:17px}
+
+#addmoney .summary{background:linear-gradient(160deg,#fff,#fff1f7 55%,#fff7e8);border:2px solid #ffd1e3;box-shadow:0 10px 30px #e2136e22;border-radius:24px}
+#trx{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#e2136e,#f6921e,#8c3494) border-box;border:3px solid transparent!important;border-radius:16px!important;font-weight:800;letter-spacing:1px;box-shadow:0 6px 18px #e2136e22}
+#trx:focus{outline:none;box-shadow:0 0 0 4px #e2136e33}
+#addmoney .cont{background:linear-gradient(90deg,#e2136e,#f04e00,#f6921e)!important;color:#fff;box-shadow:0 8px 20px #f04e0055;border:none}
+#addmoney .numbox{background:linear-gradient(90deg,#e2136e14,#f6921e14,#8c349414);border:2px dashed #e2136e66;border-radius:18px}
+#addmoney .numbox button{background:linear-gradient(90deg,#16a34a,#22c55e)!important;color:#fff}
+#addmoney .how{background:linear-gradient(160deg,#eef6ff,#f3e8ff);border:2px solid #dbeafe;border-radius:20px;padding:6px 16px}
+#addmoney .how i{background:linear-gradient(135deg,#7c3aed,#e2136e)!important;color:#fff}
+#addmoney .steps .on{background:linear-gradient(90deg,#e2136e,#f04e00)!important;color:#fff}
+#addmoney .paymethod{border:2px solid #bbf7d0;box-shadow:0 8px 22px #00000012}
+
+#addmoney .how p{display:block!important;text-align:left!important;line-height:1.6;word-break:break-word}
+#addmoney .how i{display:inline-flex!important;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;margin-right:10px;vertical-align:middle;font-style:normal;font-weight:900}
+#addmoney .how b{display:inline!important}
+#addmoney .numbox{display:flex;align-items:center;gap:10px;box-sizing:border-box}
+#addmoney .numbox b{font-size:24px;letter-spacing:1px}
+#addmoney .numbox button{margin-left:auto;flex-shrink:0}
+</style></head><body>
+
+<div class="top"><div class="logo">🏆 SRT TOUR</div><div class="icon">💬</div><div class="icon">🔔</div>
+<div class="money" onclick="page('wallet',3)">▣ ৳0</div></div>
+
+<section id="play" class="page show">
+<div class="live">● LIVE MATCHES - এখনই দেখুন</div>
+<h2 class="title">FREE FIRE</h2>
+<div class="grid2" id="cats"></div>
+</section>
+
+<section id="list" class="page"><div class="back" onclick="page('play',0)">‹</div><h2 class="title" id="listTitle"></h2><div id="matches"></div></section>
+<section id="mine" class="page"><div class="card"><h2>My Matches</h2><div id="myList">এখনো কোনো ম্যাচে যোগ দাওনি।</div></div></section>
+<section id="topup" class="page"><div class="card"><h2>Topup</h2><p>শীঘ্রই আসছে।</p></div></section>
+<section id="results" class="page"><div class="card"><h2>Results</h2><p>ম্যাচ শেষ হলে ফলাফল এখানে আসবে।</p></div></section>
+
+
+<section id="profile" class="page">
+<div class="phead"><div class="avatar" id="avatarBox" onclick="document.getElementById('picInput').click()" style="cursor:pointer;overflow:hidden" title="ছবি লাগাও">👤</div><input type="file" id="picInput" accept="image/*" style="display:none" onchange="setPic(event)"><p style="margin:8px 0 0;font-size:14px">ছবিতে চাপ দিয়ে প্রোফাইল ছবি লাগাও</p><h2 id="uname">User</h2>
+<div class="stats"><div><b>0</b><small>ম্যাচ জয়েন করেছেন</small></div>
+<div><b>BDT 0</b></div><div><b>0</b><small>এখন পর্যন্ত জিতেছেন</small></div></div></div>
+<div class="menu">
+<div onclick="page('wallet',3)"><span>👛</span>Wallet</div>
+<div onclick="page('withdraw',4)"><span>💸</span>Withdraw</div>
+<div onclick="page('history',4)"><span>🧾</span>Transaction History</div>
+<div onclick="page('promo',4)"><span>🔗</span>Video Promotion Offer <i class="new">NEW</i><br><small style="margin-left:48px">ভিডিও বানিয়ে টাকা আয় করুন</small></div>
+<div onclick="page('myprofile',4);loadProfile()"><span>👤</span>My Profile</div>
+<div onclick="alert('সব নিয়ম শীঘ্রই আসবে')"><span>📋</span>All Rules <span style="float:right;color:#111">›</span></div>
+<div onclick="alert('Top Players শীঘ্রই আসবে')"><span>📈</span>Top Players</div>
+<div><span>💻</span>Developer Profile</div>
+</div>
+<button class="logout" onclick="logout()">Logout</button>
+</section>
+
+
+<section id="promo" class="page">
+<div class="bar2"><span onclick="page('profile',4)">‹</span>অ্যাপ প্রমোশন অফার</div>
+<div class="promoTop"><span class="tag">সর্বোচ্চ ৳১,০০০ আয় করুন</span><span class="tag2">আজকে বাকি: ০/৩</span>
+<h1>ভিডিও বানিয়ে টাকা আয় করুন</h1>
+<p>TikTok, YouTube, Facebook বা Instagram-এ SRT TOUR অ্যাপ নিয়ে ভিডিও আপলোড করে লিংক জমা দিন, ভিউ অনুযায়ী টাকা সরাসরি আপনার ওয়ালেটে যোগ হবে।</p></div>
+<div class="card"><h2>ভিডিও লিংক আপলোড করুন</h2>
+<input id="vlink" placeholder="https://vt.tiktok.com/...">
+<button class="pink" onclick="submitVideo()">ভিডিও লিংক জমা দিন</button></div>
+<div class="card"><h2>পেমেন্ট লিস্ট (ভিউ অনুযায়ী)</h2><p style="color:#888">ভিডিও যাচাই শেষে সরাসরি ওয়ালেটে যোগ হবে</p>
+<div class="views">
+<div><span>১,০০০<br>ভিউ</span><b>৳৩০</b></div><div><span>২,০০০<br>ভিউ</span><b>৳৬০</b></div>
+<div><span>৩,০০০<br>ভিউ</span><b>৳৯০</b></div><div><span>৪,০০০<br>ভিউ</span><b>৳১২০</b></div>
+<div><span>৫,০০০<br>ভিউ</span><b>৳১৫০</b></div><div><span>১০,০০০<br>ভিউ</span><b>৳৩০০</b></div>
+</div></div></section>
+
+<section id="withdraw" class="page"><div class="dark">
+<div class="bar2"><span onclick="page('profile',4)">‹</span>Withdraw Money</div>
+<div class="wcard" style="text-align:center"><div style="font-size:55px">👛</div>
+<p style="color:#666;font-size:20px">Available Balance</p><h1>BDT 0</h1></div>
+<div class="wcard"><h3>▦ Select Payment Method</h3>
+<div class="pay">
+<div onclick="selPay(this)"><b style="color:#e2136e;font-style:italic">bKash</b></div>
+<div onclick="selPay(this)"><b style="color:#f6921e">নগদ</b> Nagad</div>
+<div onclick="selPay(this)"><b style="color:#8c3494">🚀 Rocket</b></div></div></div>
+<div class="wcard"><h3>Withdrawal Details</h3>
+<input id="wphone" placeholder="📞  Mobile Number">
+<input id="wamount" placeholder="◎  Amount to Withdraw" type="number">
+<div class="warn">ⓘ MINIMUM WITHDRAW 100 TK</div>
+<button class="green" onclick="doWithdraw()">Withdraw Money</button></div>
+</div></section>
+
+<section id="wallet" class="page"><div class="dark">
+<div class="back" style="color:#fff" onclick="page('profile',4)">‹</div>
+<div class="wallettop"><b>💳 SRT TOUR</b><b style="float:right;color:#fde68a">WALLET</b>
+<p style="color:#fde68a;margin-top:35px">Available Balance</p><h1>৳ 0</h1>
+<p>•••• •••• •••• <b style="float:right">GAMING</b></p></div>
+<div class="wcard two">
+<div><div style="font-size:42px">👛</div><b style="color:#6d28d9">DEPOSITED</b><h2>৳ 0</h2></div>
+<div><div style="font-size:42px">🏆</div><b style="color:#059669">WINNING</b><h2>৳ 0</h2></div></div>
+<div class="two">
+<button class="purple" onclick="alert('Add Money শীঘ্রই আসবে')">⊕ Add Money</button>
+<button class="green" style="border-radius:22px" onclick="page('withdraw',4)">Withdraw</button></div>
+<div class="wcard"><h2>Quick Actions</h2>
+<div onclick="page('history',4)" style="cursor:pointer"><b style="font-size:20px">📈 Transaction History</b>
+<p style="color:#888">View all your transactions <span style="float:right">›</span></p></div></div>
+</div></section>
+
+<section id="history" class="page">
+<div class="back" onclick="page('profile',4)">‹ <span style="font-size:28px;letter-spacing:6px;margin-left:45px">MY HISTORY</span></div>
+<div class="htabs">
+<button class="active" onclick="htab(this)">Add Money</button>
+<button onclick="htab(this)">Match Entry</button>
+<button onclick="htab(this)">Withdraw Money</button>
+<button onclick="htab(this)">Winning</button></div>
+<p style="text-align:center;color:#666;font-size:24px;margin-top:45vh">No Transaction Found</p>
+</section>
+<script>
+function selPay(el){document.querySelectorAll('.pay div').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+function doWithdraw(){
+ if(!document.querySelector('.pay .sel'))return alert('আগে bKash, Nagad বা Rocket বেছে নাও');
+ if(!wphone.value)return alert('Mobile Number দাও');
+ if(!wamount.value||wamount.value<100)return alert('সর্বনিম্ন ১০০ টাকা তুলতে হবে');
+ alert('তোমার ব্যালেন্স ০ টাকা, আগে টাকা জিতো');
+}
+function submitVideo(){if(!vlink.value)return alert('আগে ভিডিও লিংক দাও');
+alert('লিংক জমা হয়েছে, যাচাই শেষে টাকা ওয়ালেটে যোগ হবে');vlink.value=''}
+function htab(btn){document.querySelectorAll('.htabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+</script>
+
+
+<section id="myprofile" class="page">
+<div class="phead">
+<div class="back" style="text-align:left;color:#fff;padding:0" onclick="page('profile',4)">‹</div>
+<div class="avatar" id="bigAvatar" onclick="document.getElementById('picInput').click()" style="cursor:pointer;overflow:hidden">👤</div>
+<p style="margin:8px 0 0;font-size:14px">ছবিতে চাপ দিয়ে প্রোফাইল ছবি লাগাও</p>
+<h2 id="pname2">User</h2>
+<div class="stats"><div><b>0</b><small>ম্যাচ জয়েন করেছেন</small></div>
+<div><b>BDT 0</b></div><div><b>0</b><small>এখন পর্যন্ত জিতেছেন</small></div></div>
+</div>
+
+<div class="card"><h2>অ্যাকাউন্টের তথ্য</h2>
+<div class="field"><label>User Name</label><input id="fuser" readonly></div>
+<div class="field"><label>Full Name</label><input id="ffull" placeholder="তোমার পুরো নাম"></div>
+<div class="field"><label>Gmail</label><input id="femail" readonly></div>
+<div class="field"><label>Phone Number (যে নম্বর দিয়ে অ্যাকাউন্ট খুলেছো)</label><input id="fphone" readonly></div>
+
+
+<button class="green" onclick="saveMyProfile()">Save</button>
+</div>
+
+<div class="card"><h2>পাসওয়ার্ড বদলাও</h2>
+<div class="field"><label>পুরোনো পাসওয়ার্ড</label><input id="oldpass" type="password" placeholder="পুরোনো পাসওয়ার্ড দাও"></div>
+<div class="field"><label>নতুন পাসওয়ার্ড</label><input id="newpass" type="password" placeholder="নতুন পাসওয়ার্ড দাও"></div>
+<div class="field"><label>Confirm পাসওয়ার্ড</label><input id="newpass2" type="password" placeholder="Confirm পাসওয়ার্ড দাও"></div>
+<button class="green" style="background:#2563eb" onclick="changePass()">পাসওয়ার্ড বদলাও</button>
+</div>
+</section>
+
+<script>
+function showPic(){
+ let u0=JSON.parse(localStorage.getItem('user')||'{}'); let pic=u0.phone?localStorage.getItem('pic_'+u0.phone):null;
+ if(pic){
+  avatarBox.innerHTML='<img src="'+pic+'">';
+  let b=document.getElementById('bigAvatar'); if(b)b.innerHTML='<img src="'+pic+'">';
+ } else {
+  avatarBox.innerHTML='👤';
+  let b=document.getElementById('bigAvatar'); if(b)b.innerHTML='👤';
+ }
+}
+function setPic(e){
+ let file=e.target.files[0]; if(!file)return;
+ let r=new FileReader();
+ r.onload=function(){let u0=JSON.parse(localStorage.getItem('user')||'{}'); if(u0.phone)localStorage.setItem('pic_'+u0.phone,r.result);showPic();alert('প্রোফাইল ছবি লাগানো হয়ে গেছে!')};
+ r.readAsDataURL(file);
+}
+function loadProfile(){
+ let u=JSON.parse(localStorage.getItem('user')||'{}');
+ fuser.value=u.name||''; femail.value=u.email||''; fphone.value=u.phone||'';
+ ffull.value=u.full||''; showPic();
+}
+function saveMyProfile(){
+ let u=JSON.parse(localStorage.getItem('user')||'{}');
+ u.full=ffull.value;
+ localStorage.setItem('user',JSON.stringify(u));
+ alert('সেভ হয়ে গেছে!');
+}
+showPic();
+</script>
+
+<section id="rules" class="page"><div class="back" onclick="page('profile',4)">‹</div>
+<h2 class="title" style="color:#111">All Rules</h2><div class="tabs2" id="ruleTabs"></div>
+<div class="card" id="ruleBody" style="line-height:1.7"></div></section>
+
+<section id="leader" class="page"><div class="back" onclick="page('profile',4)">‹ <span style="font-size:26px">লিডারবোর্ড</span></div>
+<div class="tabs2"><button class="active" onclick="lbTab(this)">এই মাস</button>
+<button onclick="lbTab(this)">বিজয়ী ইতিহাস</button><button onclick="lbTab(this)">সর্বকালের</button></div>
+<div class="lbtop"><small>চলতি মাস</small><h2>ডিসেম্বর ২০২৬</h2><p>মোট পুরস্কার</p><h1>৳১,০০০</h1>
+<p>যত বেশি পেইড ম্যাচে জয়েন করবেন, র‍্যাংক তত উপরে। মাস শেষে টপ ১০ জন পুরস্কার পাবেন।</p></div>
+<div class="card"><b>এই মাসে এখনও কোনো পেইড ম্যাচে জয়েন করেননি</b>
+<p style="color:#666">পেইড ম্যাচে জয়েন করে লিডারবোর্ডে জায়গা করে নিন</p></div>
+<div class="card"><h3>পুরস্কার তালিকা</h3><div class="prize5">
+<div>১ম<br>৳৩০০</div><div>২য়<br>৳২০০</div><div>৩য়<br>৳১৫০</div><div>৪র্থ<br>৳৮০</div><div>৫ম<br>৳৭০</div>
+<div>৬ষ্ঠ<br>৳৬০</div><div>৭ম<br>৳৫০</div><div>৮ম<br>৳৪০</div><div>৯ম<br>৳৩০</div><div>১০ম<br>৳২০</div></div></div>
+<h3 style="margin-left:16px">টপ ২০ খেলোয়াড়</h3><div id="lbList"></div></section>
+
+<section id="livepage" class="page"><div class="back" onclick="page('play',0)">‹ <span style="font-size:26px">Live Matches</span></div>
+<p style="margin-left:18px;color:#dc2626">● 6 live now</p>
+<div class="tabs2"><button class="active">All · 6</button><button>Lone Wolf · 1</button><button>CS 1v1 · 2v2 · 5</button></div>
+<div id="liveList"></div></section>
+<div id="supportBtn" onclick="window.open('https://wa.me/Sifat2017?s=t','_blank')">🎧</div>
+<div id="splash"><h1>SRT <span>TOUR</span></h1><p>1.0</p><p id="splashText">Initializing...</p>
+<div class="loadbar"><i id="loadFill"></i></div></div>
+
+<section id="joinpage" class="page">
+<div class="back" onclick="page('list',0)">‹</div>
+<div class="card" id="joinCard"></div>
+<button class="joinnow" id="joinNowBtn" onclick="joinNow()">Join Now!</button>
+</section>
+
+<section id="resultdetail" class="page">
+<div class="back" onclick="page('results',3)">‹ <span style="font-size:26px">Result</span></div>
+<div id="rdBody"></div>
+</section>
+
+<section id="developer" class="page">
+<div class="back" onclick="page('profile',4)">‹ <span style="font-size:26px">Developer Profile</span></div>
+<div class="card" style="text-align:center"><div style="font-size:70px">👨‍💻</div>
+<h2>SRT Tour Developer</h2><p style="color:#666">App Version 1.0</p>
+<p>যেকোনো সমস্যায় Support এ যোগাযোগ করুন</p></div>
+</section>
+<div id="toast"></div>
+<div id="confirming"><div>⏳ Confirming your joining...</div></div>
+
+<section id="addmoney" class="page">
+<div style="display:flex;align-items:center;padding:16px 14px 0">
+<span style="font-size:32px;cursor:pointer" onclick="amBack()">‹</span>
+<h2 style="margin:0 0 0 14px">Add Money</h2>
+<b style="margin-left:auto;color:#f04e00" onclick="alert('Support এ যোগাযোগ করো')">Help?</b></div>
+<div id="amBody"></div>
+</section>
+<nav class="nav">
+<a class="active" href="#" onclick="page('play',0);return false"><b>🎮</b>Play</a>
+<a href="#" onclick="page('mine',1);return false"><b>📋</b>My Match</a>
+<a href="#" onclick="page('topup',2);return false"><b>💎</b>Topup</a>
+<a href="#" onclick="page('results',3);return false"><b>📈</b>Results</a>
+<a href="#" onclick="page('profile',4);return false"><b>👤</b>Profile</a></nav>
+
+<div id="login">
+<div id="signinView"><div class="head2"><h1>Welcome Back</h1><p>Sign in to your account</p></div>
+<div class="sheet"><input id="suser" placeholder="Mobile Number" type="tel" autocomplete="username"><input id="spass" type="password" placeholder="Password" autocomplete="current-password">
+<button class="black" onclick="signIn()">Sign In</button>
+<div class="forgot">পাসওয়ার্ড ভুলে গেলে এখানে ক্লিক করুন</div>
+<div class="bottom">I'm a new user. <b onclick="showReg()">Register</b></div></div></div>
+<div id="signupView" style="display:none">
+<div class="head2" style="text-align:center;padding:35px 28px 55px"><div style="text-align:left;font-size:34px" onclick="showLogin()">‹</div>
+<h1 style="font-size:32px">Let's Start</h1><p>Create an account</p></div>
+<div class="sheet"><h2>Sign Up</h2>
+<input id="ruser" placeholder="UserName" autocomplete="username"><input id="remail" placeholder="Gmail Address" type="email" autocomplete="email">
+<input id="rphone" placeholder="Mobile Number" type="tel" autocomplete="tel"><input id="rpass" type="password" placeholder="Password" autocomplete="new-password">
+<label class="agree"><input id="ragree" type="checkbox"><span>I agree to the Terms and Conditions and Privacy Policy</span></label>
+<button class="black" onclick="signUp()">Create Account</button>
+<div class="bottom" style="margin-top:35px">Already have an account? <b onclick="showLogin()">Sign In</b></div></div></div>
+</div>
+
+<script>
+let cats=[
+{n:'BR Match',g:'linear-gradient(135deg,#0ea5e9,#22c55e)',t:'FREE FIRE<br>BR'},
+{n:'Clash Squad',g:'linear-gradient(135deg,#f59e0b,#dc2626)',t:'CLASH<br>SQUAD'},
+{n:'CS 2 Vs 2',g:'linear-gradient(135deg,#dc2626,#2563eb)',t:'2 Vs 2'},
+{n:'CS 1 Vs 1',g:'linear-gradient(135deg,#7c3aed,#f97316)',t:'1 Vs 1'},
+{n:'Lone Wolf 2 Vs 2',g:'linear-gradient(135deg,#1e3a8a,#dc2626)',t:'LONE WOLF<br>2 Vs 2'},
+{n:'Lone Wolf 1 Vs 1',g:'linear-gradient(135deg,#111827,#0891b2)',t:'LONE WOLF<br>1 Vs 1'}];
+let data=cats.map((c,i)=>({cat:c.n,title:c.n+' | Mobile',map:'Bermuda | আজ রাত ৯টা',prize:800,kill:10,entry:20,joined:0,total:48}));
+let mine=[];
+catsEl=document.getElementById('cats');
+catsEl.innerHTML=cats.map((c,i)=>`<div class="cat" onclick="openCat(${i})">
+<div class="pic" style="background:${c.g}">${c.t}</div>
+<div><b>${c.n}</b><p>1 matches found</p></div></div>`).join('');
+function openCat(i){let m=data[i];listTitle.innerText=m.cat;
+matches.innerHTML=`<div class="card"><h3>${m.title}</h3><p>🗺️ ${m.map}</p>
+<div class="grid3"><div><b>৳${m.prize}</b><small>মোট প্রাইজ</small></div>
+<div><b>৳${m.kill}</b><small>প্রতি কিলে</small></div><div><b>৳${m.entry}</b><small>এন্ট্রি ফি</small></div></div>
+<div class="row"><span>${m.joined}/${m.total} জন যোগ দিয়েছে</span>
+<button class="join" onclick="join(${i})">যোগ দাও</button></div></div>`;
+page('list',0)}
+function join(i){let n=prompt('Free Fire গেমের নাম দাও');if(!n)return;
+data[i].joined++;mine.push(data[i].title+' - '+n);
+myList.innerHTML=mine.map(x=>'<p>✅ '+x+'</p>').join('');openCat(i);alert('যোগ দেওয়া হয়ে গেছে!')}
+function page(id,idx){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('.nav a').forEach((a,i)=>a.classList.toggle('active',i==idx));window.scrollTo(0,0)}
+function showReg(){signinView.style.display='none';signupView.style.display='block'}
+function showLogin(){signupView.style.display='none';signinView.style.display='block'}
+function enter(){localStorage.setItem('logged','1');login.style.display='none';
+let u=JSON.parse(localStorage.getItem('user')||'{}');uname.innerText=u.name||'User'}
+async function api(path, body){
+  let r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  return r.json();
+}
+async function signUp(){
+  if(!ruser.value||!rphone.value||!rpass.value) return alert('নাম, মোবাইল নম্বর আর পাসওয়ার্ড দাও');
+  if(!ragree.checked) return alert('Terms এ টিক দাও');
+  try{
+    let d = await api('/api/register', {name:ruser.value, phone:rphone.value.trim(), password:rpass.value, email:remail.value.trim()});
+    if(!d.ok) return alert(d.error);
+    localStorage.setItem('srt_token', d.token);
+    localStorage.setItem('user', JSON.stringify({id:d.user.id, name:d.user.name, phone:d.user.phone, balance:d.user.balance, email:d.user.email||''}));
+    enter();
+  }catch(e){ alert('সার্ভারে যোগাযোগ হচ্ছে না'); }
+}
+async 
+
+async function signIn(){
+  if(!suser.value||!spass.value) return alert('মোবাইল নম্বর আর পাসওয়ার্ড দাও');
+  try{
+    let d = await api('/api/login', {phone:suser.value.trim(), password:spass.value});
+    if(!d.ok) return alert(d.error);
+    localStorage.setItem('srt_token', d.token);
+    localStorage.setItem('user', JSON.stringify({id:d.user.id, name:d.user.name, phone:d.user.phone, balance:d.user.balance, email:d.user.email||''}));
+    enter();
+  }catch(e){ alert('সার্ভারে যোগাযোগ হচ্ছে না'); }
+}
+function logout(){localStorage.removeItem('logged');localStorage.removeItem('srt_token');localStorage.removeItem('srt_logged');location.reload()}
+if(localStorage.getItem('logged'))enter();
+</script>
+<script>
+function loadProfile(){
+ let u=JSON.parse(localStorage.getItem('user')||'{}');
+ fuser.value=u.name||''; femail.value=u.email||''; fphone.value=u.phone||'';
+ ffull.value=u.full||'';
+ pname2.innerText=u.name||'User'; showPic();
+}
+function changePass(){
+ let u=JSON.parse(localStorage.getItem('user')||'{}');
+ if(oldpass.value!=u.pass)return alert('পুরোনো পাসওয়ার্ড ভুল');
+ if(!newpass.value)return alert('নতুন পাসওয়ার্ড দাও');
+ if(newpass.value!=newpass2.value)return alert('দুইবার দেওয়া নতুন পাসওয়ার্ড মিলে নাই');
+ u.pass=newpass.value;
+ localStorage.setItem('user',JSON.stringify(u));
+ oldpass.value=newpass.value=newpass2.value='';
+ alert('পাসওয়ার্ড বদলানো হয়ে গেছে! পরেরবার নতুন পাসওয়ার্ড দিয়ে ঢুকবা');
+}
+</script>
+
+<script>
+// Splash
+setTimeout(()=>{loadFill.style.width='55%';splashText.innerText='Checking for updates...'},300);
+setTimeout(()=>{loadFill.style.width='100%';splashText.innerText='Almost ready...'},1400);
+setTimeout(()=>{document.getElementById('splash').style.display='none'},2300);
+
+// Home banner, notice, ID Buy
+let playSec=document.getElementById('play');
+let liveBtn=document.querySelector('.live');
+liveBtn.onclick=()=>page('livepage',0);
+let extra=document.createElement('div');
+extra.innerHTML=`<div class="banner2"><h3>যে কোনো সমস্যার জন্য</h3>
+<b>আমাদের WhatsApp Support-এ যোগাযোগ করুন</b><p>⚡ Fast &nbsp; 🛡️ Safe &nbsp; 🤝 Trusted</p></div>
+<div class="marquee"><span>কম দামে ডায়মন্ড টপ আপ করতে নিচে Top Up বাটনে ক্লিক করুন &nbsp;•&nbsp; Deposit 299 Tk = 50 Tk Extra Bonus &nbsp;•&nbsp; Deposit 499 Tk = 100 Tk Extra Bonus &nbsp;•&nbsp; Deposit 999 Tk = 250 Tk Extra Bonus</span></div>
+<div class="idbuy"><div style="font-size:38px">🏆</div><div><b>ID Buy & Sell</b><br><small>Free Fire আইডি ক্রয় এবং বিক্রয়</small></div>
+<button onclick="alert('ID Buy & Sell শীঘ্রই আসবে')">Click Here ›</button></div>`;
+playSec.insertBefore(extra,liveBtn);
+
+// Category match counts
+let counts=[12,0,13,0,0,0];
+document.querySelectorAll('.cat p').forEach((p,i)=>p.innerText=counts[i]+' matches found');
+
+// Match list exact card style
+function makeMatches(i){
+ let c=cats[i].n, list=[];
+ let total=counts[i];
+ for(let k=0;k<total;k++){
+  let hour=9+Math.floor(k/3), min=(k%3)*20;
+  let type=c=='BR Match'?(k%2?'Duo':'Solo'):'Solo';
+  let title=c=='BR Match'?type+' Time | Mobile | Regular':c.toUpperCase()+' | [ 1,3 Vs 2,4 ]';
+  list.push({id:171956+k,title:title,time:'2026-12-29 at '+String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0')+' am',
+  prize:c=='BR Match'?405:160,entry:c=='BR Match'?10:50,kill:c=='BR Match'?5:0,type:type,
+  joined:0,slots:c=='BR Match'?48:4});
+ }
+ return list;
+}
+async function openCat(i){
+ listTitle.innerText=cats[i].n;
+ let list=makeMatches(i);
+ try{let j=await (await fetch('/api/joined')).json();list.forEach(m=>m.joined=j.counts[m.title+' | '+m.time]||0)}catch(e){}
+ if(!list.length){matches.innerHTML='<p style="text-align:center;margin-top:40vh;color:#666">No matches available.</p>';page('list',0);return}
+ matches.innerHTML=list.map((m,k)=>`
+ <div class="mcard"><div class="mid">#${m.id}</div>
+ <h3>${m.title}</h3><div class="mdate">${m.time}</div>
+ <div class="mgrid"><div><small>WIN PRIZE</small><b>${m.prize} TK</b></div>
+ <div><small>ENTRY TYPE</small><b>${m.type}</b></div><div><small>ENTRY FEE</small><b>${m.entry} TK</b></div>
+ <div><small>PER KILL</small><b>${m.kill} TK</b></div><div><small>MAP</small><b>Bermuda</b></div>
+ <div><small>VERSION</small><b>MOBILE</b></div></div>
+ <div class="prog"><i style="width:${m.joined/m.slots*100}%"></i></div>
+ <div class="row" style="margin-top:10px"><span>Only ${m.slots-m.joined} spots are left<br><b>${m.joined}/${m.slots}</b></span>
+ <button class="join" style="background:#fff;color:#1d4ed8;border:1px solid #1d4ed8" onclick="joinMatch('${m.title}','${m.time}')">Join</button></div>
+ <div class="det"><button onclick="toggleBox('room${k}')">🔑 Room Details ⌄</button>
+ <button onclick="toggleBox('prize${k}')">🏆 Total Prize Details ⌄</button></div>
+ <div class="detailbox" id="room${k}">Room ID ও Password ম্যাচ শুরুর ৪/৫ মিনিট আগে এখানে দেওয়া হবে।</div>
+ <div class="detailbox" id="prize${k}">মোট প্রাইজ ${m.prize} TK, প্রতি কিলে ${m.kill} TK।</div>
+ <div class="starts">🕐 STARTS IN - 0${8+k}h:${19+k*20%60}m:15s</div></div>`).join('')
+ +'<p style="text-align:center;color:#666">No more matches to load.</p>';
+ page('list',0);
+}
+function toggleBox(id){let e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block'}
+function joinMatch(t){let n=prompt('Free Fire গেমের নাম দাও');if(!n)return;
+ mine.push(t+' - '+n);
+ myList.innerHTML=mine.map(x=>'<p>✅ '+x+'<br><small>Room ID ও Password ম্যাচের আগে আসবে</small></p>').join('');
+ alert('যোগ দেওয়া হয়ে গেছে!')}
+
+// My Matches empty style
+if(!mine.length)myList.innerHTML='<p style="text-align:center;margin-top:30vh;color:#666;font-size:20px">No Matches Found</p>';
+
+// Results tabs + cards
+let resCats=['BR Match','Clash Squad','CS 2 Vs 2','CS 1 Vs 1','Lone Wolf 2 Vs 2','Lone Wolf 1 Vs 1'];
+document.getElementById('results').innerHTML='<h2 class="title" style="color:#111">Result</h2><div class="tabs2">'
++resCats.map((c,i)=>`<button class="${i==0?'active':''}" onclick="resTab(this,'${c}')">${c}</button>`).join('')
++'</div><div id="resList"></div>';
+function resTab(btn,c){document.querySelectorAll('#results .tabs2 button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showResults(c)}
+function showResults(c){
+ let prize=c=='BR Match'?405:c=='Clash Squad'?320:c.includes('Lone')?150:160;
+ let fee=c=='BR Match'?10:50, kill=c=='BR Match'?5:0;
+ resList.innerHTML=[0,1,2].map(k=>`<div class="mcard"><h3>${c=='BR Match'?(k%2?'Solo':'Duo')+' Time | Mobile | Regular':c.toUpperCase()+' | Mobile | Regular'}</h3>
+ <div class="mdate">2026-12-28 at 0${5-k}:40 PM</div>
+ <div class="mgrid"><div><small>WIN PRIZE</small><b>${prize} TK</b></div>
+ <div><small>ENTRY TYPE</small><b>Solo</b></div><div><small>ENTRY FEE</small><b>${fee}</b></div>
+ <div><small>PER KILL</small><b>${kill}</b></div><div><small>MAP</small><b>Bermuda</b></div>
+ <div><small>VERSION</small><b>MOBILE</b></div></div></div>`).join('');
+}
+showResults('BR Match');
+
+// Live Matches
+liveList.innerHTML=[['CS 2 VS 2 | [ 1,3 Vs 2,4 ]',160,50,'0/4','4 slots left'],
+['CS 1 VS 1 | REGULAR MATCH',80,50,'0/2','2 slots left'],
+['Lone Wolf 1 vs 1 | REGULAR MATCH',75,50,'2/2','Full']].map(m=>`
+<div class="livecard"><span class="livebadge">● LIVE</span> <b>${m[0]}</b>
+<p style="color:#666">28 Dec · Bermuda <span style="float:right;color:#ea580c">Started ago</span></p>
+<div class="livegrid"><div>PRIZE POOL<b>৳${m[1]}</b></div><div>ENTRY<b>৳${m[2]}</b></div><div>PER KILL<b>—</b></div></div>
+<p>${m[3]} joined <span style="float:right">${m[4]}</span></p></div>`).join('');
+
+// All Rules
+let ruleNames=['BR MATCH RULES','CLASH SQUAD RULES','CS 2V2 RULES','CS 1V1 RULES','LONE WOLF 2V2 RULES','LONE WOLF 1V1 RULES'];
+ruleTabs.innerHTML=ruleNames.map((r,i)=>`<button class="${i==0?'active':''}" onclick="ruleTab(this)">${r}</button>`).join('');
+function ruleTab(btn){document.querySelectorAll('#ruleTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showRules(btn.innerText)}
+function showRules(name){
+ ruleBody.innerHTML=`<h3>⚠️ SRT Tour ${name}</h3>
+ <p>🚫 ম্যাচ শুরুর ৪/৫ মিনিট আগে Room Details এ ID ও Pass দেখুন। সময়মতো রুমে জয়েন না করলে রিফান্ড পাবেন না।</p>
+ <p>⚠️ Game ID Name Stylish হলে অবশ্যই Stylish Name লিখে রেজিস্ট্রেশন করতে হবে।</p>
+ <p>🚫 কোনো প্রকার হ্যাক, গ্লিচ, টিমিং বা অন্যের সাহায্য নেওয়া যাবে না। ধরা পড়লে BAN করা হবে।</p>
+ <p>🚫 Unregistered প্লেয়ার ইনভাইট দিলে রুম থেকে কিক দেওয়া হবে।</p>
+ <p>✅ কোনো কারণে Room ID ও Pass দেওয়া না হলে সবাইকে রিফান্ড দেওয়া হবে।</p>
+ <p>✅ ম্যাচের ভিতরে সমস্যা হলে ম্যাচ শেষ হওয়ার ৫/১০ মিনিটের মধ্যে জানাতে হবে।</p>
+ <p>✅ প্রতি কিল এবং WINNINGS এর টাকা ম্যাচ শেষ হওয়ার ৩০ মিনিট পর অ্যাকাউন্টে যোগ হবে।</p>
+ <p>✅ প্রতিদিন Withdraw শুধু ১ বার, সর্বোচ্চ ৫০৫ টাকা, ২৪ ঘণ্টার মধ্যে পেয়ে যাবেন।</p>
+ <p>✅ যেকোনো সমস্যায় SUPPORT এ যোগাযোগ করুন।</p>
+ <p>👑 "ADMIN" এর সিদ্ধান্তই চূড়ান্ত সিদ্ধান্ত।</p>`;
+}
+showRules('BR MATCH RULES');
+
+// Leaderboard placeholder
+lbList.innerHTML=Array.from({length:20},(_,i)=>`
+<div class="lbrow"><b>${i+1}</b><span style="font-size:34px">👤</span>
+<div><b>Player${i+1}</b><br><small style="color:#666">0টি পেইড ম্যাচ · জিতেছেন ৳0</small></div>
+${i<10?'<span class="amt">৳'+[300,200,150,80,70,60,50,40,30,20][i]+'</span>':''}</div>`).join('');
+function lbTab(btn){document.querySelectorAll('#leader .tabs2 button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+// Profile menu wiring
+document.querySelectorAll('.menu div').forEach(d=>{
+ if(d.innerText.includes('All Rules'))d.onclick=()=>page('rules',4);
+ if(d.innerText.includes('Top Players'))d.onclick=()=>page('leader',4);
+});
+</script>
+
+<script>
+// Header exact look
+let hdr=document.querySelector('header');
+hdr.innerHTML=`<div style="font-size:30px">🏆</div><h2>SRT Tour</h2>
+<div style="margin-left:auto;display:flex;gap:16px;align-items:center">
+<span style="font-size:25px" onclick="alert('Support শীঘ্রই আসবে')">💬</span>
+<span style="font-size:25px" onclick="alert('কোনো Notification নাই')">🔔</span>
+<span class="walletpill" onclick="page('wallet',4)">👛 ৳0</span></div>`;
+
+// Category covers like video
+let covers=[
+'linear-gradient(135deg,#0ea5e9,#14532d)','linear-gradient(135deg,#f59e0b,#dc2626)',
+'linear-gradient(135deg,#2563eb,#dc2626)','linear-gradient(135deg,#dc2626,#f59e0b)',
+'linear-gradient(135deg,#1d4ed8,#ef4444)','linear-gradient(135deg,#111827,#2563eb)'];
+let coverText=['FREE FIRE<br>REGULAR','CLASH<br>SQUAD','2 Vs 2','1 Vs 1','LONE WOLF<br>2 VS 2','LONE WOLF<br>1 VS 1'];
+document.querySelectorAll('.cat').forEach((c,i)=>{
+ let old=c.querySelector('.cover'); if(old)old.remove();
+ let d=document.createElement('div');d.className='cover';
+ d.style.background=covers[i];d.innerHTML=coverText[i];
+ c.insertBefore(d,c.firstChild);
+});
+
+// Match card thumbnail
+let oldOpen=openCat;
+openCat=function(i){oldOpen(i);
+ document.querySelectorAll('.mcard h3').forEach(h=>{
+  if(h.previousElementSibling&&h.previousElementSibling.classList.contains('mthumb'))return;
+  let t=document.createElement('div');t.className='mthumb';
+  t.style.background=covers[i];t.innerHTML=coverText[i];
+  h.parentNode.insertBefore(t,h);
+ });
+};
+</script>
+
+<script>
+let curMatch={title:'',prize:405,fee:10}, joinType='Solo';
+function toast(msg){let t=document.getElementById('toast');t.innerHTML=msg;t.style.display='block';
+ setTimeout(()=>t.style.display='none',3500)}
+function joinMatch(title,time){
+ curMatch={title:title+' | '+time,prize:title.includes('CS')?160:405,fee:title.includes('CS')?50:10};
+ joinType=title.includes('Duo')?'Duo':'Solo';
+ renderJoin();page('joinpage',0);
+}
+function renderJoin(){
+ let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title}</h2>
+ <p style="color:#555">2026-12-29</p>
+ <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
+ <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
+ <div class="sd"><button class="${joinType=='Solo'?'active':''}" onclick="setJoinType('Solo')">Solo</button>
+ <button class="${joinType=='Duo'?'active':''}" onclick="setJoinType('Duo')">Duo</button></div>
+ <input id="p1" placeholder="Player 1 Name">
+ ${joinType=='Duo'?'<input id="p2" placeholder="Player 2 Name">':''}`;
+ joinNowBtn.style.display='block';
+}
+function setJoinType(t){
+ let a=document.getElementById('p1')?p1.value:'';
+ joinType=t;renderJoin();p1.value=a;
+}
+function joinNow(){
+ let ok=true;
+ if(!p1.value){p1.classList.add('req');ok=false}else p1.classList.remove('req');
+ if(joinType=='Duo'&&!p2.value){p2.classList.add('req');ok=false}
+ if(!ok)return toast('❗ This field is required');
+ let fee=joinType=='Duo'?curMatch.fee*2:curMatch.fee;
+ joinCard.innerHTML=`<h2 style="margin:0">${curMatch.title}</h2>
+ <p style="font-size:19px">Win Prize: ${curMatch.prize}TK &nbsp;&nbsp; Entry Fee: ${fee}TK</p><hr style="border-top:1px dashed #ccc">
+ <p class="warn2">*অবশ্যই এখানে আপনার গেমের এর নামটি দিয়ে জয়েন করবেন।</p>
+ <p style="font-size:19px">Player 1: ${p1.value}${joinType=='Duo'?'<br>Player 2: '+p2.value:''}</p>
+ <hr style="border-top:1px dashed #ccc">
+ <div style="display:flex;gap:12px"><button class="purplebtn" onclick="renderJoin()">Edit Players</button>
+ <button class="purplebtn" onclick="confirmPay(${fee})">Confirm and Pay</button></div>`;
+ joinNowBtn.style.display='none';
+}
+async function confirmPay(fee){
+ let token=localStorage.getItem('srt_token');
+ if(!token)return toast('Age login koro');
+ let txt=joinCard.innerText;
+ let p1n=(txt.match(/Player 1: (.+)/)||[])[1]||'';
+ let p2n=(txt.match(/Player 2: (.+)/)||[])[1]||'';
+ confirming.style.display='flex';
+ try{
+  let r=await fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+   body:JSON.stringify({title:curMatch.title,type:joinType,players:p2n?[p1n.trim(),p2n.trim()]:[p1n.trim()]})});
+  let d=await r.json();
+  confirming.style.display='none';
+  if(!d.ok)return toast('❌ '+d.error);
+  toast('✅ Join hoye geche! Slot: '+d.slot+'<br>Balance: ৳'+d.balance);
+  setTimeout(()=>page('play',0),1500);
+ }catch(e){confirming.style.display='none';toast('❌ Server e somossa, abar try koro')}
+}
+
+// Result detail
+document.addEventListener('click',e=>{
+ let card=e.target.closest('#resList .mcard');
+ if(!card)return;
+ let title=card.querySelector('h3').innerText;
+ let date=card.querySelector('.mdate').innerText;
+ let vals=[...card.querySelectorAll('.mgrid b')].map(b=>b.innerText);
+ rdBody.innerHTML=`
+ <div class="card" style="text-align:center"><b style="font-size:19px">${title}</b>
+ <p style="color:#555">Organised on ${date}</p></div>
+ <div class="card mgrid"><div><small>WIN PRIZE</small><b>${vals[0]}</b></div>
+ <div><small>PER KILL</small><b>${vals[3]} TK</b></div>
+ <div><small>ENTRY FEE</small><b>${vals[2]} TK</b></div></div>
+ <div class="rtable"><h3>WINNER WINNER WINNER</h3>
+ <table><tr><th>#</th><th>Player Name</th><th>Kills</th><th>Winning</th></tr></table></div>
+ <div class="rtable"><h3>FULL RESULT</h3>
+ <table><tr><th>#</th><th>Player Name</th><th>Kills</th><th>Winning</th></tr>
+ <tr><td colspan="4" style="text-align:center;color:#888">Result এখনো দেওয়া হয়নি</td></tr></table></div>`;
+ page('resultdetail',3);
+});
+
+// Developer Profile wiring
+document.querySelectorAll('.menu div').forEach(d=>{
+ if(d.innerText.includes('Developer Profile'))d.onclick=()=>page('developer',4);
+});
+</script>
+
+<script>
+// Login + page mone rakha
+let lastPage=localStorage.getItem('srt_page')||'play';
+let lastTab=+(localStorage.getItem('srt_tab')||0);
+let pageHistory=[];
+
+let realPage=page;
+page=function(id,tab){
+  if(id!=lastPage)pageHistory.push([lastPage,lastTab]);
+  lastPage=id;lastTab=tab||0;
+  localStorage.setItem('srt_page',id);
+  localStorage.setItem('srt_tab',lastTab);
+  localStorage.setItem('srt_logged','1');
+  history.pushState({id:id,tab:lastTab},'');
+  realPage(id,tab);
+};
+
+// Phone er back button e app theke ber hobe na
+history.pushState({id:lastPage,tab:lastTab},'');
+window.addEventListener('popstate',function(){
+  let prev=pageHistory.pop();
+  if(prev){lastPage=prev[0];lastTab=prev[1];
+    localStorage.setItem('srt_page',lastPage);
+    realPage(prev[0],prev[1]);
+    history.pushState({id:prev[0],tab:prev[1]},'');
+  }else{
+    history.pushState({id:lastPage,tab:lastTab},'');
+    realPage('play',0);lastPage='play';
+  }
+});
+
+// Refresh dile login page bad diye soja ager page e
+window.addEventListener('load',function(){
+  if(localStorage.getItem('srt_logged')=='1'){
+    ['login','register','auth','signin','signup'].forEach(function(id){
+      let e=document.getElementById(id);if(e)e.style.display='none';
+    });
+    let nav=document.querySelector('.nav');if(nav)nav.style.display='flex';
+    let hdr=document.querySelector('header');if(hdr)hdr.style.display='flex';
+    try{realPage(lastPage,lastTab)}catch(e){realPage('play',0)}
+  }
+});
+
+// Logout korle save kora login muche jabe
+document.addEventListener('click',function(e){
+  if(e.target.innerText&&e.target.innerText.trim()=='Logout'){
+    localStorage.removeItem('srt_logged');
+    localStorage.removeItem('srt_page');
+  }
+});
+</script>
+
+<script>
+// Splash shudhu prothombar, refresh e na
+(function(){
+  let sp=document.getElementById('splash');
+  if(!sp)return;
+  if(sessionStorage.getItem('srt_splash')=='1'){
+    sp.style.display='none';
+  }else{
+    sessionStorage.setItem('srt_splash','1');
+    setTimeout(()=>{sp.style.display='none'},900);
+  }
+})();
+</script>
+
+<script>
+let amAmount=0,amStep=1,amMethod='';
+let payNumbers={bKash:'01710084547',Nagad:'01710084547',Rocket:'01605304467'};
+let payDial={bKash:'*247#',Nagad:'*167#',Rocket:'*322#'};
+let payColor={bKash:'#e2136e',Nagad:'#f6921e',Rocket:'#8c3494'};
+
+let payLogo={bKash:'<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/BKash_Logo_%28bangla%29.svg/250px-BKash_Logo_%28bangla%29.svg.png" style="height:54px;max-width:140px;object-fit:contain" alt="bKash">',Nagad:'<img src="https://rafiki-landing.netlify.app/direction2/landing/v10_assets/providers/nagad.png" style="height:54px;max-width:140px;object-fit:contain" alt="Nagad">',Rocket:'<span style="display:inline-block;background:linear-gradient(135deg,#8c3494,#5b2a86);color:#fff;font-weight:900;padding:10px 18px;border-radius:14px;font-size:22px;box-shadow:0 4px 12px #8c349455">🚀 Rocket</span>'};
+function amSteps(){
+ return `<div class="steps"><span class="${amStep==1?'on':''}">1. Amount</span><i></i>
+ <span class="${amStep==2?'on':''}">2. Method</span><i></i>
+ <span class="${amStep==3?'on':''}">3. Pay</span></div>`;
+}
+function openAddMoney(){amStep=1;amAmount=0;renderAm();page('addmoney',4)}
+function amBack(){if(amStep>1){amStep--;renderAm()}else page('wallet',4)}
+function renderAm(){
+ if(amStep==1){
+  amBody.innerHTML=amSteps()+`<div class="amcard">
+  <h3>How much would you like to add?</h3>
+  <input id="amInput" type="number" placeholder="৳ 0" value="${amAmount||''}" oninput="amCheck()">
+  <p id="amMsg" style="color:#16a34a;font-weight:bold">Allowed range: ৳10 – ৳5,000</p>
+  <div class="quick">${[100,200,500,1000].map(n=>`<button onclick="amSet(${n})">৳${n.toLocaleString()}</button>`).join('')}</div>
+  <button class="cont" id="amCont" disabled onclick="amStep=2;renderAm()">Continue</button></div>`;
+  amCheck();
+ }
+ if(amStep==2){
+  let u=JSON.parse(localStorage.getItem('user')||'{}');
+  amBody.innerHTML=amSteps()+`
+  <div class="summary"><div style="display:flex;align-items:center">
+  <span style="font-size:36px">👤</span><div style="margin-left:10px"><b>${u.name||'User'}</b><br>
+  <small style="color:#64748b">Add Money Summary</small></div>
+  <b style="margin-left:auto;color:#f04e00;cursor:pointer" onclick="amStep=1;renderAm()">Edit</b></div>
+  <div style="display:flex;align-items:center;margin-top:14px">
+  <b style="color:#f04e00;font-size:34px">৳${amAmount}</b>
+  <small style="margin-left:auto;color:#64748b">Invoice: INV${Date.now()}</small></div></div>
+  <h2 style="margin:20px 16px 0;color:#f04e00;border-bottom:3px solid #f04e00;padding-bottom:8px">Payment Methods</h2>
+  <div class="paygrid">
+  ${Object.keys(payNumbers).map(m=>`<div class="paymethod" onclick="amPay('${m}')">
+  ${m=='bKash'?'<div class="rec">Recommended</div>':''}
+  <div class="logo" style="background:#fff;font-size:20px">${payLogo[m]}</div>
+  <h3>${m}</h3><small>Send Money</small></div>`).join('')}
+  </div>`;
+ }
+ if(amStep==3){
+  let num=payNumbers[amMethod];
+  amBody.innerHTML=amSteps()+`
+  <div class="summary"><div style="display:flex;align-items:center">
+  <div class="logo" style="width:150px;height:56px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900">${payLogo[amMethod]}</div>
+  <div style="margin-left:12px"><b style="font-size:20px">${amMethod}</b><br>
+  <small style="color:#64748b">Send Money · ৳${amAmount}</small></div>
+  <b style="margin-left:auto;color:#f04e00;cursor:pointer" onclick="amStep=2;renderAm()">Change</b></div>
+  <h3>Enter Transaction ID</h3>
+  <p style="color:#64748b">After sending money, paste your TrxID below to verify instantly.</p>
+  <input id="trx" placeholder="Transaction ID (TrxID)" style="width:100%;padding:17px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font-size:17px">
+  <button class="cont" style="margin-top:14px" onclick="verifyTrx()">পেমেন্ট ভেরিফাই করুন</button>
+  <h3>সেন্ড মানি নম্বর</h3>
+  <div class="numbox"><b>${num}</b><button onclick="copyNum('${num}')">কপি</button></div>
+  <div class="how"><h3>How to complete payment</h3>
+  <p><i>1</i>Open your ${amMethod} app or dial ${payDial[amMethod]}.</p>
+  <p><i>2</i>Select <b>Send Money</b> and enter number <b>${num}</b>.</p>
+  <p><i>3</i>Send exactly <b>৳${amAmount}</b> and complete with your PIN.</p>
+  <p><i>4</i>Copy the <b>Transaction ID (TrxID)</b> from the SMS and verify above.</p></div>
+  </div>`;
+ }
+ window.scrollTo(0,0);
+}
+function amSet(n){amInput.value=n;amCheck()}
+function amCheck(){
+ let v=+document.getElementById('amInput').value;amAmount=v;
+ let msg=document.getElementById('amMsg'),btn=document.getElementById('amCont');
+ if(v>0&&v<10){msg.innerText='Minimum deposit is ৳10';msg.style.color='#dc2626';btn.disabled=true}
+ else if(v>5000){msg.innerText='Maximum deposit is ৳5,000';msg.style.color='#dc2626';btn.disabled=true}
+ else{msg.innerText='Allowed range: ৳10 – ৳5,000';msg.style.color='#16a34a';btn.disabled=!(v>=10)}
+}
+function amPay(m){amMethod=m;amStep=3;renderAm()}
+function copyNum(n){navigator.clipboard&&navigator.clipboard.writeText(n);alert('নম্বর কপি হয়ে গেছে: '+n)}
+function verifyTrx(){
+ if(!trx.value.trim())return alert('আগে Transaction ID দাও');
+ alert('তোমার পেমেন্ট যাচাই করা হচ্ছে। TrxID: '+trx.value+'\nঠিক থাকলে ব্যালেন্সে টাকা যোগ হয়ে যাবে।');
+ page('wallet',4);
+}
+// Wallet er Add Money button wiring
+document.querySelectorAll('button,div').forEach(e=>{
+ if(e.innerText&&e.innerText.trim().replace(/\s+/g,' ').includes('Add Money')&&e.children.length<3)
+  e.onclick=openAddMoney;
+});
+</script>
+
+<script>
+// Sob data save rakha
+function getData(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function setData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+// Deposit korle history te save
+let oldVerify=verifyTrx;
+verifyTrx=function(){
+  if(!trx.value.trim())return alert('আগে Transaction ID দাও');
+  let h=getData('srt_history',[]);
+  h.unshift({type:'Deposit',method:amMethod,amount:amAmount,
+    trx:trx.value.trim(),status:'Pending',date:new Date().toLocaleString()});
+  setData('srt_history',h);
+  alert('পেমেন্ট জমা হয়েছে। যাচাই শেষ হলে ব্যালেন্সে টাকা যোগ হবে।');
+  page('wallet',4);
+};
+
+// History page
+function showHistory(){
+  let h=getData('srt_history',[]);
+  historyList.innerHTML=h.length?h.map(x=>`
+  <div class="card"><div style="display:flex;align-items:center">
+  <div><b>${x.type} · ${x.method||''}</b><br>
+  <small style="color:#666">${x.date}<br>TrxID: ${x.trx||'-'}</small></div>
+  <div style="margin-left:auto;text-align:right">
+  <b style="color:${x.type=='Deposit'?'#16a34a':'#dc2626'}">${x.type=='Deposit'?'+':'-'}৳${x.amount}</b><br>
+  <small style="color:${x.status=='Pending'?'#f59e0b':'#16a34a'};font-weight:bold">${x.status}</small>
+  </div></div></div>`).join('')
+  :'<p style="text-align:center;margin-top:30vh;color:#666">No transactions yet</p>';
+  page('history',4);
+}
+document.querySelectorAll('.menu div,button,div').forEach(e=>{
+  if(e.innerText&&e.innerText.trim().startsWith('Transaction History')&&e.children.length<4)
+    e.onclick=showHistory;
+});
+
+// Match join korle songkha bara
+let oldConfirmPay=confirmPay;
+confirmPay=function(fee){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  if(st.balance<fee)return oldConfirmPay(fee);
+  st.balance-=fee;st.joined++;setData('srt_stats',st);
+  updateProfileStats();
+  alert('যোগ দেওয়া হয়ে গেছে!');
+  page('mine',1);
+};
+
+// Profile e join, balance, jita taka
+function updateProfileStats(){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  let bar=document.getElementById('statBar');
+  if(!bar){
+    bar=document.createElement('div');bar.id='statBar';
+    bar.style.cssText='display:flex;justify-content:space-around;text-align:center;background:#fff;margin:14px;padding:18px;border-radius:16px;box-shadow:0 2px 10px #0001';
+    let prof=document.getElementById('profile');
+    if(prof)prof.insertBefore(bar,prof.children[1]||null);
+  }
+  bar.innerHTML=`<div><b style="font-size:24px">${st.joined}</b><br><small>ম্যাচ জয়েন করেছেন</small></div>
+  <div><b style="font-size:24px">BDT ${st.balance}</b><br><small>ব্যালেন্স</small></div>
+  <div><b style="font-size:24px">${st.won}</b><br><small>এখন পর্যন্ত জিতেছেন</small></div>`;
+}
+updateProfileStats();
+</script>
+
+<script>
+// Topup button bad
+(function(){
+  document.querySelectorAll('.nav > div').forEach(d=>{
+    if(d.innerText.includes('Topup'))d.remove();
+  });
+  // Button komay jaway niche dag dewar hisab thik rakha
+  let oldPageTopup=page;
+  page=function(id,tab){
+    oldPageTopup(id,(tab!==undefined&&tab>2)?tab-1:tab);
+  };
+})();
+</script>
+
+<script>
+// Topup jekhanei thakuk bad
+setInterval(function(){
+  document.querySelectorAll('.nav *').forEach(e=>{
+    if(e.children.length==0&&/top\s*up/i.test(e.innerText||'')){
+      let item=e;
+      while(item.parentElement&&!item.parentElement.classList.contains('nav'))
+        item=item.parentElement;
+      item.style.display='none';
+    }
+  });
+},500);
+</script>
+
+<script>
+// Category chobi
+let catImgs=['images/br.jpg','images/clash-squad.jpg','images/cs-2v2.jpg',
+'images/cs-1v1.jpg','images/lone-wolf-2v2.jpg','images/lone-wolf-1v1.jpg'];
+document.querySelectorAll('.cat .cover').forEach((c,i)=>{
+  let img=document.createElement('img');
+  img.src=catImgs[i];
+  img.onerror=function(){this.remove()};
+  c.appendChild(img);
+});
+</script>
+
+<script>
+// Live countdown, proti second e kombe
+function updateCountdown(){
+  document.querySelectorAll('.mcard').forEach(card=>{
+    let dateEl=card.querySelector('.mdate');
+    let startEl=card.querySelector('.starts');
+    if(!dateEl||!startEl)return;
+    // "2026-12-29 at 09:00 am" theke time ber kora
+    let m=dateEl.innerText.match(/(\d{4}-\d{2}-\d{2}) at (\d{1,2}):(\d{2})\s*(am|pm)/i);
+    if(!m)return;
+    let hour=+m[2];
+    if(/pm/i.test(m[4])&&hour<12)hour+=12;
+    if(/am/i.test(m[4])&&hour==12)hour=0;
+    let target=new Date(m[1]+'T'+String(hour).padStart(2,'0')+':'+m[3]+':00');
+    let diff=target-new Date();
+    if(diff<=-600000){card.remove();return}
+    if(diff<=0){
+      startEl.innerText='🔴 LIVE - Match cholche';
+      startEl.style.background='#dc2626';
+      return;
+    }
+    let h=Math.floor(diff/3600000);
+    let min=Math.floor(diff%3600000/60000);
+    let sec=Math.floor(diff%60000/1000);
+    let pad=n=>String(n).padStart(2,'0');
+    startEl.innerText='🕐 STARTS IN - '+pad(h)+'h:'+pad(min)+'m:'+pad(sec)+'s';
+  });
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+<script>
+// Category banner chobi shoho
+let banners=[
+ ['#0ea5e9','#14532d','FREE FIRE','REGULAR MATCH','🏝️'],
+ ['#f59e0b','#dc2626','CLASH','SQUAD','⚔️'],
+ ['#2563eb','#dc2626','CS','2 Vs 2','🔫'],
+ ['#dc2626','#7c2d12','CS','1 Vs 1','🎯'],
+ ['#1d4ed8','#111827','LONE WOLF','2 VS 2','🐺'],
+ ['#111827','#6d28d9','LONE WOLF','1 VS 1','🐺']
+];
+document.querySelectorAll('.cat .cover').forEach((c,i)=>{
+  let b=banners[i];
+  c.innerHTML=`<svg width="100%" height="100%" viewBox="0 0 300 140" preserveAspectRatio="none" style="display:block">
+  <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/>
+  </linearGradient></defs>
+  <rect width="300" height="140" fill="url(#g${i})"/>
+  <circle cx="255" cy="25" r="55" fill="#ffffff22"/>
+  <circle cx="30" cy="130" r="45" fill="#00000033"/>
+  <text x="235" y="105" font-size="58">${b[4]}</text>
+  <text x="18" y="62" font-size="34" font-weight="900" fill="#fff" font-family="Arial">${b[2]}</text>
+  <text x="18" y="100" font-size="26" font-weight="900" fill="#facc15" font-family="Arial">${b[3]}</text>
+  </svg>`;
+});
+</script>
+
+<script>
+// Join count + nam card er niche
+function getJoins(){try{return JSON.parse(localStorage.getItem('srt_joins'))||{}}catch(e){return{}}}
+function saveJoins(j){localStorage.setItem('srt_joins',JSON.stringify(j))}
+
+function renderJoins(){
+  let joins=getJoins();
+  document.querySelectorAll('.mcard').forEach(card=>{
+    let mid=card.querySelector('.mid');
+    if(!mid)return;
+    let id=mid.innerText.replace('#','').trim();
+    let names=joins[id]||[]; try{let j=await (await fetch('/api/joined')).json();names=j.names[title+' | '+date]||names}catch(e){}
+    // Prothombar asol count ta mone rakha
+    let countEl=card.querySelector('.row b');
+    if(countEl&&!card.dataset.base){
+      let m=countEl.innerText.match(/(\d+)\/(\d+)/);
+      if(m){card.dataset.base=m[1];card.dataset.slots=m[2]}
+    }
+    if(card.dataset.base){
+      let total=+card.dataset.base+names.length;
+      let slots=+card.dataset.slots;
+      if(countEl)countEl.innerText=total+'/'+slots;
+      let row=card.querySelector('.row span');
+      if(row)row.firstChild.textContent='Only '+(slots-total)+' spots are left';
+      let bar=card.querySelector('.prog i');
+      if(bar)bar.style.width=(total/slots*100)+'%';
+    }
+    let box=card.querySelector('.joinedNames');
+    if(names.length){
+      if(!box){box=document.createElement('div');box.className='joinedNames';
+        let starts=card.querySelector('.starts');
+        card.insertBefore(box,starts);}
+      box.innerHTML='<b>✅ Join koreche ('+names.length+' jon):</b><br>'
+        +names.map(n=>'<span>'+n+'</span>').join('');
+    }
+  });
+}
+setInterval(renderJoins,800);
+
+// Confirm and Pay dile nam save
+let joinConfirmPay=confirmPay;
+confirmPay=function(fee){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  if(st.balance>=fee){
+    let text=document.getElementById('joinCard').innerText;
+    let p1=(text.match(/Player 1:\s*(.+)/)||[])[1]||'Player';
+    let p2=(text.match(/Player 2:\s*(.+)/)||[])[1];
+    // Je card theke join korse tar id khuje ber kora
+    let card=[...document.querySelectorAll('.mcard')]
+      .find(c=>c.querySelector('h3')&&curMatch.title.startsWith(c.querySelector('h3').innerText.slice(0,12)));
+    let id=card?card.querySelector('.mid').innerText.replace('#','').trim():'general';
+    let joins=getJoins();
+    joins[id]=joins[id]||[];
+    joins[id].push(p1.trim());
+    if(p2)joins[id].push(p2.trim());
+    saveJoins(joins);
+  }
+  joinConfirmPay(fee);
+  setTimeout(renderJoins,500);
+};
+</script>
+
+<script>
+
+function showBalance(){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  if(typeof updateProfileStats=='function')updateProfileStats();
+  document.querySelectorAll('.walletpill').forEach(e=>e.innerText='👛 ৳'+st.balance);
+  document.querySelectorAll('#wallet *').forEach(e=>{
+    if(e.children.length==0&&/^(৳|BDT)\s*0$/.test(e.innerText.trim()))
+      e.innerText=e.innerText.replace('0',st.balance);
+  });
+}
+setInterval(showBalance,800);
+showBalance();
+</script>
+
+<script>
+// Uporer wallet pill e balance
+setInterval(function(){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  document.querySelectorAll('header *').forEach(e=>{
+    if(e.children.length==0&&/৳\s*\d+/.test(e.innerText||''))
+      e.innerText=e.innerText.replace(/৳\s*\d+/,'৳'+st.balance);
+    if(e.children.length>0&&e.innerText&&e.innerText.includes('👛'))
+      e.childNodes.forEach(n=>{
+        if(n.nodeType==3)n.textContent=n.textContent.replace(/৳\s*\d+/,'৳'+st.balance);
+      });
+  });
+},500);
+</script>
+
+<script>
+// Sada stat line bad, nil profile ei count
+setInterval(function(){
+  let bar=document.getElementById('statBar');
+  if(bar)bar.remove();
+
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+
+  // Nil profile er 3 ta count
+  let prof=document.getElementById('profile');
+  if(prof){
+    let leaves=[...prof.querySelectorAll('*')].filter(e=>e.children.length==0&&e.innerText.trim());
+    leaves.forEach((e,i)=>{
+      let t=e.innerText.trim();
+      if(t.startsWith('BDT'))e.innerText='BDT '+st.balance;
+      if(t=='ম্যাচ জয়েন করেছেন'&&leaves[i-1])leaves[i-1].innerText=st.joined;
+      if(t=='এখন পর্যন্ত জিতেছেন'&&leaves[i-1])leaves[i-1].innerText=st.won;
+    });
+  }
+
+  // Uporer bell er pasher pill
+  document.querySelectorAll('*').forEach(e=>{
+    if(e.children.length>0)return;
+    let t=(e.innerText||'').trim();
+    if(t.length>12||!/৳/.test(t))return;
+    let r=e.getBoundingClientRect();
+    if(r.top<160&&r.top>0)
+      e.innerText=t.replace(/৳\s*[0-9০-৯]+/,'৳'+st.balance);
+  });
+},500);
+</script>
+
+<script>
+// Join kora match e button Joined, click hobe na
+setInterval(function(){
+  let joins={};
+  try{joins=JSON.parse(localStorage.getItem('srt_joins'))||{}}catch(e){}
+  document.querySelectorAll('.mcard').forEach(card=>{
+    let mid=card.querySelector('.mid');
+    if(!mid)return;
+    let id=mid.innerText.replace('#','').trim();
+    if(!joins[id]||!joins[id].length)return;
+    card.querySelectorAll('button').forEach(btn=>{
+      if(btn.innerText.trim()=='Join'||btn.innerText.trim()=='Joined'){
+        btn.innerText='✅ Joined';
+        btn.disabled=true;
+        btn.style.background='#dcfce7';
+        btn.style.color='#16a34a';
+        btn.style.borderColor='#16a34a';
+        btn.style.opacity='1';
+        btn.onclick=function(e){e.preventDefault();e.stopPropagation();return false};
+      }
+    });
+  });
+},500);
+</script>
+
+<script>
+// Details Page, video er moto
+let det=document.createElement('div');
+det.id='detailsPage';
+document.body.appendChild(det);
+
+async function openDetails(card){
+  let t=card.innerText;
+  let title=card.querySelector('h3').innerText;
+  let date=(card.querySelector('.mdate')||{}).innerText||'';
+  let id=card.querySelector('.mid').innerText.replace('#','').trim();
+  let win=(t.match(/WIN PRIZE\s*([0-9]+ TK)/)||[])[1]||'';
+  let type=(t.match(/ENTRY TYPE\s*(\w+)/)||[])[1]||'';
+  let fee=(t.match(/ENTRY FEE\s*([0-9]+ TK)/)||[])[1]||'';
+  let kill=(t.match(/PER KILL\s*([0-9]+ TK)/)||[])[1]||'';
+  let map=(t.match(/MAP\s*(\w+)/)||[])[1]||'Bermuda';
+  let joins={};
+  try{joins=JSON.parse(localStorage.getItem('srt_joins'))||{}}catch(e){}
+  let names=joins[id]||[];
+  det.innerHTML=`
+  <div style="font-size:22px;font-weight:bold;cursor:pointer"
+    onclick="document.getElementById('detailsPage').style.display='none'">‹ &nbsp; Details Page</div>
+  <h2>${title}</h2>
+  <span class="chip">Type: ${type}</span>
+  <span class="chip">Version: TPP</span>
+  <span class="chip">Map: ${map}</span><br>
+  <span class="chip">Match Type: Paid</span>
+  <span class="chip">Entry fee: ${fee}</span><br>
+  <span class="chip">Match Schedule: ${date}</span>
+  <h2>Prize Details</h2>
+  <span class="chip">Winning Prize: ${win}</span>
+  <span class="chip">Per Kill: ${kill}</span>
+  <div class="roomNote">Room details will be shared before 5-10 minutes of match start time.</div>
+  <h3 style="text-align:center">Match Instructions and Rules</h3>
+  <div class="rules">
+  ⚠️ "SRT Tour" Match er niyom :-<br><br>
+  🚫 Match somoyer 4/5 minute age Room Details e click kore ID & Pass na pele refresh kore abar dekhben.<br>
+  🚫 Game ID Name stylish hole obossoi stylish name diyei register korte hobe.<br>
+  🚫 Kono prokar hack, panel ba teaming cholbe na, dhora porle BAN.<br>
+  🚫 PC player allow na.<br>
+  ✅ Free Fire game er replay record chalu kore rakhte hobe.<br>
+  ✅ Proti kill ebong winnings er taka match shesh howar 30 minute por account e add kore dewa hobe.<br>
+  ✅ Protidiin withdraw shudhu 1 bar, sorboccho 505 taka.<br>
+  👹 "ADMIN" er siddhantoi churanto siddhanto.
+  </div>
+  <hr style="border-top:2px dashed #999;margin:22px 0">
+  <h3 style="text-align:center">Registered Participants</h3>
+  ${names.length?names.map((n,i)=>'<div class="participant">'+(i+1)+' &nbsp;'+n+'</div>').join('')
+    :'<p style="text-align:center;color:#666">Ekhono keu join kore nai</p>'}
+  `;
+  det.style.display='block';
+  det.scrollTop=0;
+}
+
+// Card e click korle details, Join button e na
+setInterval(function(){
+  document.querySelectorAll('.mcard').forEach(card=>{
+    if(card.dataset.det)return;
+    card.dataset.det='1';
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(e){
+      if(e.target.closest('button'))return;
+      openDetails(card);
+    });
+  });
+},500);
+</script>
+
+<script>
+// Rules pura Bangla okkhore
+setInterval(function(){
+  document.querySelectorAll('.rules').forEach(r=>{
+    if(r.dataset.bn)return;
+    r.dataset.bn='1';
+    r.innerHTML=`
+    ⚠️ "SRT Tour" ম্যাচের নিয়ম :-<br><br>
+    🚫 ম্যাচ সময়ের ৪/৫ মিনিট আগে Room Details এ ক্লিক করে ID ও Pass না পেলে সে ম্যাচের উপরে Refresh Button এ কিছুক্ষণ পর পর ক্লিক করবেন তারপরে সে ম্যাচের Room Details ক্লিক করবেন ID ও Pass পেয়ে যাবেন। ম্যাচ শুরু হবার ১/২ মিনিট আগে কাস্টমে জয়েন করতে না পারলে কোনো প্রকার রিফান্ড পাবেন না। [ দয়া করে কেউ Notification এর আশায় বসে থাকবেন না, কারণ আপনার Network সমস্যা থাকলে Notification দেরিতে পাবেন। ] আর রুম যদি ফুল দেখায় তাহলে অবশ্যই মোবাইলের সময় সহ অবজারভড এ গিয়ে অথবা রুম ফুল এর স্ক্রিনশট অথবা স্ক্রিন রেকর্ড এডমিনকে দিতে না পারলে রিফান্ড পাবেন না।<br><br>
+    🚫 কোনো কারণ ছাড়া ভুল রুমে কিক মারলে স্ক্রিন রেকর্ড দিতে না পারলে, অথবা [ Host Has Banned You From The Room ] এই লিখা থাকা অবস্থায় স্ক্রিনশট দিতে না পারলে কোনো প্রকার রিফান্ড অথবা রিওয়ার্ড পাবেন না।<br><br>
+    ⚠️ Game ID Name Stylish হলে অবশ্যই Stylish Name লিখে রেজিস্ট্রেশন করতে হবে।<br><br>
+    🚫 BR Regular ম্যাচে গাড়ি বা মল্টার ট্রাক চালানো কোনো প্রকার রিফান্ড অথবা রিওয়ার্ড পাবেন না।<br><br>
+    🚫 কোনো স্নাইপার ও Double Vector ব্যবহার করলে কোনো প্রকার রিফান্ড অথবা রিওয়ার্ড পাবেন না।<br><br>
+    🚫 BR ম্যাচে জন প্রতি ১ জন প্লেয়ার ৬ এর অধিক kill করলে তাকে শুধু মাত্র ৬টি kill এর প্রাইজ মানি দেওয়া হবে।<br><br>
+    🚫 <b>Unregistered</b> প্লেয়ার যে ইনভাইট দিবে তাকে সহ রুম থেকে কিক দেওয়া হবে। এবং ওই ম্যাচে রিফান্ড অথবা রিওয়ার্ড পাবেন না।<br><br>
+    🚫 কোনো পিসি প্লেয়ার গ্রহণযোগ্য নয়।<br><br>
+    🚫 সন্দেহজনক User কে কোন নোটিস ছাড়াই <b>BAN</b> করা হবে।<br><br>
+    🚫 ম্যাচে জয়েন করার পরে কোন ধরনের রিফান্ড হবে না।<br><br>
+    🚫 কোনো প্রকার Glitch ব্যবহার করলে <b>BAN</b> করা হবে।<br><br>
+    🚫 কাস্টম রুমে জয়েন করার পরে কারো কোনো SERVER PROBLEM / NETWORK ISSUE জন্য কাস্টম রুম স্টার্ট দেওয়ার সময় ম্যাচে না ঢুকলে "SRT Tour" কর্তৃপক্ষ দায়ী নয়। এবং কোন প্রকার রিফান্ড পাবেন না।<br><br>
+    🚫 যদি হ্যাক ইউজ এবং টিমিং করার সময় ধরা পড়ে তাহলে "SRT Tour" কর্তৃপক্ষ কোন প্রকার রিফান্ড অথবা রিওয়ার্ড দিতে বাধ্য নয়।<br><br>
+    🚫 ৫০ লেভেলের নিচে কোন Free Fire আইডি দিয়ে জয়েন করলে কোন প্রকার রিফান্ড অথবা রিওয়ার্ড দেওয়া হবে না।<br><br>
+    🚫 আপনি আপনার ২/৪ জন টিম প্লেয়ারদের নিয়ে রেজিস্ট্রেশন করার পরে তাদের Free Fire Game ID নাম দিবেন, নাম না দিয়ে Add লিখে রেজিস্ট্রেশন করলে রুম থেকে Kick দেওয়া হবে এবং Add লেখা রেজিস্ট্রেশন প্লেয়ারদের রিফান্ড ও Winning রিওয়ার্ড পাবেন না।<br><br>
+    ✅ Free Fire Game এর রিপ্লে রেকর্ড চালু করে রাখতে হবে এবং ম্যাচের মধ্যে কিছক্ষণ পর পর মোট ৪/৫ টি স্ক্রিনশট নিতে হবে। যদি এডমিন আপনাকে সন্দেহজনক মনে করে তবে ম্যাচের মধ্যে স্ক্রিন রেকর্ড ভিডিও এবং স্ক্রিনশট দেওয়া লাগতে পারে। তখন ৩০ মিনিটের মধ্যে স্ক্রিন রেকর্ড ভিডিও এবং স্ক্রিনশট দিতে না পারলে সে ম্যাচের রিফান্ড অথবা রিওয়ার্ড দেওয়া হবে না।<br><br>
+    ✅ কোনো কারণে Room ID ও Pass দেওয়া না হলে ওই ম্যাচের সবাইকে রিফান্ড দেওয়া হবে।<br><br>
+    ✅ নাম চেঞ্জ করার জন্য এডমিনকে কমপক্ষে ৫০ মিনিট আগে জানাবেন। তা না হলে রুম থেকে কিক দেওয়া হলে ওই ম্যাচের রিফান্ড দেওয়া হবে না।<br><br>
+    ✅ ম্যাচের ভিতরে কোন সমস্যা হলে ম্যাচ শেষ হওয়ার সর্বোচ্চ ৫/১০ মিনিটের মধ্যে জানাতে হবে।<br><br>
+    ✅ প্রতি কিল এবং "WINNINGS" এর টাকা ম্যাচ শেষ হওয়ার ৩০ মিনিট পরে অ্যাকাউন্টে এড করে দেওয়া হবে।<br><br>
+    ✅ প্রতিদিন Withdraw শুধু ১ বার করবেন সর্বোচ্চ ৫০৫ টাকা এবং ২৪ ঘণ্টার মধ্যে আপনার টাকা পেয়ে যাবেন।<br><br>
+    ✅ যেকোনো সমস্যা বা সহযোগিতার ক্ষেত্রে আমাদের SUPPORT এ যোগাযোগ করতে হবে।<br><br>
+    👹 "ADMIN" এর সিদ্ধান্তই চূড়ান্ত সিদ্ধান্ত।
+    `;
+  });
+  // Niche faka lekha tao Bangla
+  document.querySelectorAll('#detailsPage p').forEach(p=>{
+    if(p.innerText.includes('Ekhono keu'))p.innerText='এখনো কেউ জয়েন করে নাই';
+  });
+},400);
+</script>
+
+<script>
+// ===== SRT SYNC ENGINE: sob ek hisabe cholbe =====
+function syncAll(){
+  let st=getData('srt_stats',{joined:0,won:0,balance:0});
+  let joins=getData('srt_joins',{});
+  let history=getData('srt_history',[]);
+
+  // 1. Uporer pill + Wallet + Profile nil count, sob jaygay eki balance
+  document.querySelectorAll('*').forEach(e=>{
+    if(e.children.length>0)return;
+    let t=(e.innerText||'').trim();
+    if(t.startsWith('BDT'))e.innerText='BDT '+st.balance;
+    if(t.length<=12&&/৳/.test(t)){
+      let r=e.getBoundingClientRect();
+      if(r.top>0&&r.top<160)e.innerText=t.replace(/৳\s*[0-9০-৯]+/,'৳'+st.balance);
+    }
+  });
+  let prof=document.getElementById('profile');
+  if(prof){
+    let leaves=[...prof.querySelectorAll('*')].filter(e=>e.children.length==0&&e.innerText.trim());
+    leaves.forEach((e,i)=>{
+      if(e.innerText.trim()=='ম্যাচ জয়েন করেছেন'&&leaves[i-1])leaves[i-1].innerText=st.joined;
+      if(e.innerText.trim()=='এখন পর্যন্ত জিতেছেন'&&leaves[i-1])leaves[i-1].innerText=st.won;
+    });
+  }
+
+  // 2. Prottek match card: count, slot, nam, Joined button
+  document.querySelectorAll('.mcard').forEach(card=>{
+    let mid=card.querySelector('.mid');
+    if(!mid)return;
+    let id=mid.innerText.replace('#','').trim();
+    let names=joins[id]||[];
+    let countEl=card.querySelector('.row b');
+    if(countEl&&!card.dataset.base){
+      let m=countEl.innerText.match(/(\d+)\/(\d+)/);
+      if(m){card.dataset.base=m[1];card.dataset.slots=m[2]}
+    }
+    if(card.dataset.base){
+      let base=+card.dataset.base,slots=+card.dataset.slots;
+      let total=base+names.length;
+      if(countEl)countEl.innerText=total+'/'+slots;
+      let bar=card.querySelector('.prog i');
+      if(bar)bar.style.width=(total/slots*100)+'%';
+      let box=card.querySelector('.joinedNames');
+      if(names.length){
+        if(!box){box=document.createElement('div');box.className='joinedNames';
+          card.insertBefore(box,card.querySelector('.starts'));}
+        let html='<b>✅ Join koreche ('+names.length+' jon):</b><br>'
+          +names.map((n,i)=>'<span>Slot '+(base+i+1)+': '+n+'</span>').join('');
+        if(box.innerHTML!=html)box.innerHTML=html;
+      }
+    }
+    if(names.length)card.querySelectorAll('button').forEach(btn=>{
+      if(/Join/.test(btn.innerText)){
+        btn.innerText='✅ Joined';btn.disabled=true;
+        btn.style.background='#dcfce7';btn.style.color='#16a34a';
+      }
+    });
+  });
+
+  // 3. Details page khula thakle participants o update
+  let det=document.getElementById('detailsPage');
+  if(det&&det.style.display=='block'&&window.curDetailsId){
+    let names=joins[window.curDetailsId]||[];
+    let box=det.querySelector('.participantsBox');
+    if(box){
+      let html=names.length?names.map((n,i)=>
+        '<div class="participant">'+(i+1)+' &nbsp;'+n+'</div>').join('')
+        :'<p style="text-align:center;color:#666">এখনো কেউ জয়েন করে নাই</p>';
+      if(box.innerHTML!=html)box.innerHTML=html;
+    }
+  }
+}
+setInterval(syncAll,600);
+syncAll();
+</script>
+
+<script>
+// Database theke balance ana
+let lastToken = '';
+async function syncBalanceDB(){
+  let token = localStorage.getItem('srt_token');
+  if(!token) return;
+  try{
+    let r = await fetch('/api/me', {headers:{'Authorization':'Bearer '+token}});
+    let d = await r.json();
+    if(!d.ok) return;
+    let oldU = JSON.parse(localStorage.getItem('user')||'{}');
+    if(!oldU.id || oldU.id !== d.user.id){
+      setData('srt_stats',{joined:0,won:0,balance:d.user.balance});
+      localStorage.removeItem('srt_joins');
+    }
+    let st = getData('srt_stats',{joined:0,won:0,balance:0});
+    st.balance = d.user.balance;
+    setData('srt_stats', st);
+    localStorage.setItem('user', JSON.stringify({id:d.user.id, name:d.user.name, phone:d.user.phone, balance:d.user.balance, email:d.user.email||''}));
+    if(typeof showBalance=='function') showBalance(); if(typeof showPic=='function') showPic(); let un=document.getElementById('uname'); if(un)un.innerText=d.user.name;
+  }catch(e){}
+}
+setInterval(function(){
+  let t = localStorage.getItem('srt_token') || '';
+  if(t !== lastToken){ lastToken = t; syncBalanceDB(); }
+}, 1000);
+setInterval(syncBalanceDB, 15000);
+syncBalanceDB();
+</script>
+
+<script>
+// Faka page hole home, nam thik rakha
+setInterval(function(){
+  if(!localStorage.getItem('srt_token')) return;
+  let amp=document.getElementById('addmoney'), amb=document.getElementById('amBody');
+  if(amp&&amp.classList.contains('show')&&amb&&!amb.innerHTML.trim()&&typeof renderAm=='function')renderAm();
+  let lp=document.getElementById('list'), mt=document.getElementById('matches');
+  if(lp&&lp.classList.contains('show')&&mt&&!mt.innerHTML.trim()){
+    lp.classList.remove('show');
+    let p=document.getElementById('play'); if(p)p.classList.add('show');
+    localStorage.setItem('srt_page','play');
+  }
+  if(!document.querySelector('.page.show')){
+    let p=document.getElementById('play'); if(p)p.classList.add('show');
+  }
+  let u=JSON.parse(localStorage.getItem('user')||'{}');
+  if(u.name){
+    let un=document.getElementById('uname'); if(un&&un.innerText!==u.name)un.innerText=u.name;
+    let pn=document.getElementById('pname2'); if(pn&&pn.innerText!==u.name)pn.innerText=u.name;
+  }
+},500);
+</script>
+</body></html>
